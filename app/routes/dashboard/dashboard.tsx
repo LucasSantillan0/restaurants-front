@@ -1,7 +1,7 @@
 import { Welcome } from "~/welcome/welcome";
 import type { Route } from "./+types/dashboard";
 import { NavLink, Outlet } from "react-router";
-
+import foodx from "~/assets/foodx.png";
 export function meta({ }: Route.MetaArgs) {
     return [
         { title: "New React Router App" },
@@ -14,16 +14,21 @@ export function loader({ context }: Route.LoaderArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-    return <body className="h-screen flex flex-row">
+    return <main className="h-screen flex flex-col">
 
-        <aside className="flex flex-col gap-4 p-4 bg-gray-200 max-w-60 h-full" >
-            <NavLink to="/dashboard">dashboard</NavLink>
-            <NavLink to="/dashboard/products">products</NavLink>
-            <NavLink to="/dashboard/tables">tables</NavLink>
-        </aside>
-        <main className="">
+        <nav className="flex flex-row gap-6 p-4 bg-red-300 w-full items-center
+        text-white font-bold
+        capitalize
+        " >
+            <img src={foodx} alt="foodx logo" width={64} />
+            <NavLink to="/dashboard">Pedidos</NavLink>
+            <NavLink to="/dashboard/products">Productos</NavLink>
+            <NavLink to="/dashboard/tables">Mesas</NavLink>
+            <NavLink to="/dashboard/profile">Perfil</NavLink>
+        </nav>
+        <section className="">
             <Outlet />
-            
+
+        </section>
     </main>
-    </body>
 }

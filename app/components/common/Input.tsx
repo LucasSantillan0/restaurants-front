@@ -7,7 +7,7 @@ export const Input: FC<InputProps> = ({ children, ...props }) => {
     return (
         <input
             {...props}
-            className={`outline-0 border border-gray-300 rounded-md p-2 focus:border-blue-500 focus:ring-blue-500 ${props.className || ""}`}
+            className={`outline-0 border border-gray-300 rounded-md p-2 focus:border-red-500 focus:ring-red-500 ${props.className || ""}`}
         >
             {children}
         </input>

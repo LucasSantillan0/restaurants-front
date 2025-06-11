@@ -1,15 +1,23 @@
 import type { ButtonHTMLAttributes, DetailedHTMLProps, HTMLProps, PropsWithChildren } from "react";
 
 interface InputProps extends DetailedHTMLProps<ButtonHTMLAttributes<
-    HTMLButtonElement>, HTMLButtonElement>, PropsWithChildren { }
+    HTMLButtonElement>, HTMLButtonElement>, PropsWithChildren {
+    variant?: "primary" | "secondary";
+}
 
-export const Button = ({ children, ...props }: InputProps) => {
+export const Button = ({ children, variant, ...props }: InputProps) => {
+    const fixedVariant = variant || "primary";
     return (
         <button
             {...props}
-            className={`px-4 py-2 bg-blue-500 text-white 
-            rounded-md hover:bg-blue-600 focus:outline-none 
-            focus:ring-2 focus:ring-blue-500 ${props.className || ""}`}
+            className={`px-4 py-2 bg-red-400 
+                ${fixedVariant === 'secondary' ? 'bg-white' : ''}
+             font-bold 
+             ${fixedVariant === 'secondary' ? 'text-red-500' : 'text-white '}
+             hover:text-white
+             ${fixedVariant === 'secondary' ? 'border border-red-500' : ''}
+            rounded-md hover:bg-red-600 focus:outline-none 
+            focus:ring-2 focus:ring-red-500 hover:cursor-pointer ${props.className || ""}`}
         >
             {children}
         </button>
