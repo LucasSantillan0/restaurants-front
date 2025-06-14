@@ -1,6 +1,6 @@
 import { environment } from "./Environment"
 
-export const getTables = async (token: string, companyId: string): Promise<any[]> => {
+export const getTables = async (token: string, companyId: string): Promise<CreateTableResponse[]> => {
     try {
         const response = await fetch(`${environment.apiUrl}/tables/${companyId}`, {
             method: "GET",

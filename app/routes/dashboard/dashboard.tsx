@@ -2,6 +2,8 @@ import { Welcome } from "~/welcome/welcome";
 import type { Route } from "./+types/dashboard";
 import { NavLink, Outlet } from "react-router";
 import foodx from "~/assets/foodx.png";
+import { useOrdersSocket } from "~/components/common/socket/useOrdersSocket";
+import { useSocket } from "~/components/common/socket/useSocket";
 export function meta({ }: Route.MetaArgs) {
     return [
         { title: "New React Router App" },
@@ -14,6 +16,8 @@ export function loader({ context }: Route.LoaderArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
+    const ordersSocket = useOrdersSocket()
+    useSocket(ordersSocket.orders, ordersSocket.setOrder);
     return <main className="h-screen flex flex-col">
 
         <nav className="flex flex-row gap-6 p-4 bg-red-300 w-full items-center
@@ -27,7 +31,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <NavLink to="/dashboard/profile">Perfil</NavLink>
         </nav>
         <section className="">
-            <Outlet />
+            <Outlet context={{ ...ordersSocket }} />
 
         </section>
     </main>

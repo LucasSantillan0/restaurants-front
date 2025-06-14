@@ -10,14 +10,14 @@ export const Button = ({ children, variant, ...props }: InputProps) => {
     return (
         <button
             {...props}
-            className={`px-4 py-2 bg-red-400 
+            className={`${props.className || ""}  px-4 py-2 bg-red-400 
                 ${fixedVariant === 'secondary' ? 'bg-white' : ''}
              font-bold 
              ${fixedVariant === 'secondary' ? 'text-red-500' : 'text-white '}
              hover:text-white
              ${fixedVariant === 'secondary' ? 'border border-red-500' : ''}
             rounded-md hover:bg-red-600 focus:outline-none 
-            focus:ring-2 focus:ring-red-500 hover:cursor-pointer ${props.className || ""}`}
+            focus:ring-2 focus:ring-red-500 hover:cursor-pointer `}
         >
             {children}
         </button>

@@ -14,5 +14,6 @@ route(
 ),
 route('/login', 'routes/login/login.tsx'),
 route('/superadminlogin','routes/superadminlogin/superadminlogin.tsx'),
-route('/superadmin','routes/superadmin/superadmin.tsx')] satisfies RouteConfig;
+route('/superadmin','routes/superadmin/superadmin.tsx'),
+route('/clientes', 'routes/clients/clients.tsx')] satisfies RouteConfig;
  

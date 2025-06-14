@@ -74,7 +74,6 @@ export const getCompany = async (token: string, companyId: string) => {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
-            'x-token': token,
         },
     });
     if (!response.ok) {
