@@ -9,7 +9,7 @@ export interface ClientProductProps extends SocketOrder, CreateProductResponse {
 
 export const ClientProduct: FC<ClientProductProps> = (props) => {
     const { updateOrder, _id: productId, name, price, description,
-        companyId, status, products, comments, imageUrl, categories, company, id
+        companyId, status, products, comments, imageUrl, categories, company, id, date
     } = props;
     const [isOpen, setIsOpen] = useState(false);
 
@@ -26,7 +26,8 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
             companyId,
             status,
             products,
-            comments
+            comments,
+            date
         });
     }
     const removeProductFromOrder: MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -44,7 +45,8 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                 companyId,
                 status,
                 products,
-                comments
+                comments,
+                date
             });
         }
     }
@@ -66,14 +68,14 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                             <p className="text-gray-700 mb-2"><strong>Descripción:</strong> {description}</p>
                             <p className="text-gray-700 mb-2"><strong>Precio:</strong> $ {price}</p>
                             <p className="text-gray-700 mb-2"><strong>Categorías:</strong> {categories.join(", ")}</p>
-                            {(() => {
-                                const quantity = products.find(p => p.id === productId)?.quantity || 0;
-                                return quantity && quantity > 0 ? (
-                                    <span className="block text-gray-500 text-sm mb-4">
-                                        {quantity} unidades pedidas
-                                    </span>
-                                ) : '';
-                            })()}
+                            <span className="block text-gray-500 text-sm mb-4 min-h-lh">
+                                {(() => {
+                                    const quantity = products.find(p => p.id === productId)?.quantity || 0;
+                                    return quantity && quantity > 0 ? (
+                                        ` ${quantity} unidades pedidas`
+                                    ) : '';
+                                })()}
+                            </span>
                             <div className="flex flex-row gap-2 mb-14 mt-6">
                                 <Button className="w-full" onClick={addProductToOrder}>
                                     Pedir 1</Button>
@@ -107,17 +109,17 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                     ${products.find(p => p.id === productId)?.quantity ? 'mb-1' : 'mb-4'}`}>
                     $ {price}
                 </span>
-                {(() => {
-                    const quantity = products.find(p => p.id === productId)?.quantity || 0;
-                    return quantity && quantity > 0 ? (
-                        <span className="block text-gray-500 text-sm mb-4">
-                            {quantity} unidades pedidas
-                        </span>
-                    ) : '';
-                })()}
+                <span className="block text-gray-500 text-sm mb-4">
+                    {(() => {
+                        const quantity = products.find(p => p.id === productId)?.quantity || 0;
+                        return quantity && quantity > 0 ? (
+                            `${quantity} unidades pedidas`
+                        ) : '';
+                    })()}
+                </span>
 
             </div>
-            <div className="min-w-14 flex flex-col gap-2 items-center justify-center mr-2 ">
+            <div className="min-w-14 flex flex-col gap-2 items-center justify-between mr-2 my-4 ">
                 <Button
                     onClick={addProductToOrder}
                 >

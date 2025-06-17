@@ -17,7 +17,7 @@ export function loader({ context }: Route.LoaderArgs) {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
     const ordersSocket = useOrdersSocket()
-    useSocket(ordersSocket.orders, ordersSocket.setOrder);
+    useSocket(ordersSocket.orders, ordersSocket.setOrders);
     return <main className="h-screen flex flex-col">
 
         <nav className="flex flex-row gap-6 p-4 bg-red-300 w-full items-center

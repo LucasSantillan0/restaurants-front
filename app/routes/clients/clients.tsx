@@ -8,18 +8,20 @@ import { useEffect, useState } from "react";
 import { getTables } from "~/services/Tables";
 import { useIdle } from "./components/idleDetector";
 import { socket } from "~/services/Socket";
-import type { OrdersSocket, SocketOrder } from "~/components/common/socket/useOrdersSocket";
+import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import { AcceptReview } from "./components/acceptReview";
 
 
 export default function Clients() {
+
     const { connect } = useClientSocket();
-    const [step, setStep] = useState<"code" | 'order' | 'reviewing' | 'cooking' | 'pay'>('code')
     const [isPriceVisible, setIsPriceVisible] = useState(false);
     const [comment, setComment] = useState("");
-    const { order, updateOrder, orderId, setOrderId, companyId, setOrder } = useClientOrderSocket();
+    const { order, updateOrder, orderId, setOrderId, companyId, setOrder, ongoingOrders } = useClientOrderSocket();
     const { company, products } = useClientFetch()
-    useIdle(companyId, orderId);
+    const [isReviewing, setIsReviewing] = useState(false);
+
+    useIdle(companyId, orderId, order);
     const verifyTableCode = async () => {
         try {
             const companyId = new URL(window.location.href).searchParams.get("companyId");
@@ -28,9 +30,10 @@ export default function Clients() {
             }
             const response = await getTables("", companyId)
             if (response.some(table => table.code.toString() === orderId.toString())) {
-                connect(orderId, companyId);
-                setOrder({ ...order, id: orderId, companyId, });
-                setStep('order');
+                const date = Date.now().toString();
+                setOrder({ ...order, id: orderId, companyId, status: 'order', date });
+                console.log("Table code verified successfully, date is :", order.date);
+                connect(orderId, companyId, date);
             }
         } catch (error) {
             console.error("Error verifying table code:", error);
@@ -39,16 +42,17 @@ export default function Clients() {
     }
     useEffect(() => {
         const handleRestart = () => {
-            setStep('code');
             setOrderId('');
             setComment('');
             updateOrder({
                 id: '',
                 companyId: '',
-                status: 'creating',
+                status: 'code',
                 products: [],
-                comments: []
-            });
+                comments: [],
+                date: ''
+            }, { internal: true });
+            setIsReviewing(false)
         }
         const handleShareOrder = ({ socketId }: { socketId: string }) => {
             console.log("Share order with socketId:", socketId);
@@ -58,11 +62,15 @@ export default function Clients() {
             console.log("Order received:", order);
             setOrderId(order.id);
             setOrder(order);
-            setStep('order');
+
         }
         const handleStepReview = () => {
             console.log("Step review triggered");
-            setStep('reviewing');
+
+            updateOrder({
+                ...order, status: 'pending',
+                comments: [...order.comments, comment],
+            });
         }
 
         socket.on('start-sharing-order', handleShareOrder);
@@ -75,11 +83,14 @@ export default function Clients() {
             socket.off('start-sharing-order', handleShareOrder);
             socket.off('restart', handleRestart);
         }
-    }, [order, orderId, setOrder, setOrderId, setStep]);
+    }, [order, orderId, setOrder, setOrderId]);
 
+    useEffect(() => {
+        console.log("Order :", order);
+    }, [order])
     return (
         <div className="relative">
-            <AcceptReview companyId={companyId} orderId={orderId}  />
+            <AcceptReview companyId={companyId} orderId={orderId} />
             <header>
                 <div className="w-full h-44 relative">
                     <div className="backdrop-blur-xs absolute w-full h-44 z-10 "></div>
@@ -93,7 +104,7 @@ export default function Clients() {
                     <h1 className="text-3xl font-bold text-gray-700 mt-4 capitalize">{company.name}</h1>
                 </div>
             </header>
-            {step === 'code' && (
+            {order.status === 'code' && (
                 <section className="flex flex-col items-center justify-center">
                     <h2 className="text-2xl font-bold mb-4">Ingresa el código de tu mesa</h2>
                     <input
@@ -106,83 +117,119 @@ export default function Clients() {
                     <Button onClick={(e) => { verifyTableCode() }}>Comenzar a pedir</Button>
                 </section>
             )}
-            {step === "order" && (
-                <section className="">
-                    <ul className="w-full p-4 box-border list-none h-full">
-                        {products.map(product => (
-                            <ClientProduct
-                                key={product._id}
-                                {...order}
-                                {...product}
-                                updateOrder={updateOrder}
-                            />
-                        ))}
-                        <Button
-                            className="w-full mt-4"
-                            onClick={() => {
-                                socket.emit('review-order', { orderId, companyId });
-                            }}
-                        >Ver mi orden</Button>
-                    </ul>
+            {order.status === "order" &&
+                (
+                    !isReviewing ? (
+                        <section className="">
+                            <div className="text-md block font-bold mb-2 px-4">
+                                {ongoingOrders.length > 0 && (<div>
+                                    <span >Pedidos en curso:</span>
+                                    <ul className=" list-none m-0">
+                                        {ongoingOrders.map(o => (
+                                            <li key={`ongoing-${o.id}-${o.date}`} className="text-gray-600  font-normal mt-2">
+                                                {o.products.map(t => `${products.find(p => p._id === t.id)?.name} x ${t.quantity}`).join(", ")}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>)}
+                            </div>
+                            <ul className="w-full p-4 box-border list-none h-full">
+                                <span className="text-md  font-bold block mb-4">Nuestra carta:</span>
+                                {products.map(product => (
+                                    <ClientProduct
+                                        key={product._id}
+                                        {...order}
+                                        {...product}
+                                        updateOrder={updateOrder}
+                                    />
+                                ))}
+                                <label htmlFor="comment" className="w-full  mt-12 flex flex-col text-gray-600">
+                                    Tenés algún comentario o detalle que quieras agregar a tu pedido?
+                                    <textarea value={comment} onChange={e => setComment(e.target.value)} placeholder="Ej: Con edulcorante..." id="comment" className="w-full border border-gray-300 mx-0 rounded mb-3 mt-3 p-2" >
 
-                </section>
-            )}
-            {step === 'reviewing' && (
-                <section className="flex flex-col items-center justify-center h-full px-4">
-                    <h2 className="text-2xl font-bold mb-4">Revisando tu orden</h2>
-                    <div className="text-gray-600 mb-4 ">
-                        Tu orden contiene {order.products.length} pedidos. Asegúrate de que todo esté correcto antes de continuar.
-                        {
-                            order.products.map(p => {
-                                console.log(p)
-                                console.log(products)
-                                return <span key={p.id} className="block mt-2 text-lg">
-                                    <strong> {products.find(product => product._id === p.id)?.name} </strong>
-                                    x {p.quantity}
-                                </span>
-                            }
-                            )
-                        }
-                    </div>
-                    <label htmlFor="comment" className="w-full mb-4 flex flex-col text-gray-600">
-                        Tenés algún comentario o detalle que quieras agregar a tu pedido?
-                        <textarea value={comment} onChange={e => setComment(e.target.value)} placeholder="Ej: Con edulcorante..." id="comment" className="w-full border border-gray-300 mx-0 rounded mb-6 mt-4 p-2" >
+                                    </textarea>
+                                </label>
+                                <Button
+                                    className="w-full disabled:opacity-50"
+                                    disabled={order.products.length === 0}
+                                    onClick={() => {
+                                        updateOrder({
+                                            ...order,
+                                            comments: [...order.comments, comment],
+                                        });
+                                        setComment('');
+                                        setIsReviewing(true);
+                                    }}
+                                >Continuar</Button>
+                            </ul>
 
-                        </textarea>
-                    </label>
-                    <div className="w-full flex justify-between gap-4 ">
-                        <Button
-                            className="w-full"
-                            variant="secondary" onClick={() => {
+                        </section>
+                    )
+                        : (
+                            <section className="flex flex-col items-center justify-center h-full px-4">
+                                <h2 className="text-2xl font-bold mb-4">Revisando tu orden</h2>
+                                <div className="text-gray-600 mb-4 ">
+                                    Tu orden contiene {order.products.length} pedidos. Asegúrate de que todo esté correcto antes de continuar.
+                                    {
+                                        order.products.map(p => {
+                                            console.log(p)
+                                            console.log(products)
+                                            return <span key={p.id} className="block mt-2 text-lg">
+                                                <strong> {products.find(product => product._id === p.id)?.name} </strong>
+                                                x {p.quantity}
+                                            </span>
+                                        }
+                                        )
+                                    }
+                                    <br />
+                                    <strong>Comentarios:</strong> {order.comments.map(c => (
+                                        <span key={c} className="block mt-2 text-lg">
+                                            {c}
+                                        </span>
+                                    ))}
+                                </div>
 
-                                setStep('order')
-                            }}>Volver</Button>
-                        <Button
-                            className="w-full"
-                            onClick={() => {
-                                updateOrder({
-                                    ...order, status: 'completed',
-                                    comments: [...order.comments, comment]
-                                });
-                                setStep('cooking')
-                            }}>Continuar</Button>
-                    </div>
-                </section>
-            )}
+                                <div className="w-full flex justify-between gap-4 ">
+                                    <Button
+                                        className="w-full"
+                                        variant="secondary" onClick={() => {
+
+                                            setIsReviewing(false);
+                                        }}>Volver</Button>
+                                    <Button
+                                        className="w-full"
+                                        onClick={() => {
+                                            socket.emit('review-order', { orderId, companyId });
+
+                                        }}>Continuar</Button>
+                                </div>
+                            </section>
+                        )
+                )
+            }
 
             {
-                step === 'cooking' && (
+                order.status === 'pending' && (
                     <section className="flex flex-col items-center justify-center h-full px-4">
-                        <h2 className="text-2xl font-bold mb-4">{order.status === 'accepted' ?
-                            "Tu pedido está siendo preparado" : 'Tu pedido se ha enviado'}</h2>
-                        <p className="text-gray-600 mb-4">{
-                            order.status === 'accepted' ?
-                                "Por favor, espera mientras cocinamos tu comida." :
-                                "Espera un momento mientras lo revisamos"
-                        }</p>
-                        <Button
+                        <h2 className="text-2xl font-bold mb-4">
+                            Tu pedido se ha enviado</h2>
+                        <p className="text-gray-600 mb-4">
+                            Espera un momento mientras lo revisamos</p>
+
+                    </section>
+                )
+            }
+
+            {
+                order.status === 'accepted' && (
+                    <section className="flex flex-col items-center justify-center h-full px-4">
+                        <h2 className="text-2xl font-bold mb-4">
+                            Estamos preparando tu pedido</h2>
+                        <p className="text-gray-600 mb-4">
+                            Estará listo pronto</p>
+                        {!isPriceVisible && <Button
                             className="w-full"
-                            onClick={() => setIsPriceVisible(true)}>Ver precio</Button>
+                            onClick={() => setIsPriceVisible(true)}>Ver precio</Button>}
                         {
                             isPriceVisible && (
                                 <div className="mt-4">
@@ -195,18 +242,6 @@ export default function Clients() {
                                 </div>
                             )
                         }
-                    </section>
-                )
-            }
-
-            {
-                step === 'pay' && (
-                    <section className="flex flex-col items-center justify-center h-full px-4">
-                        <h2 className="text-2xl font-bold mb-4">Gracias por tu pedido!</h2>
-                        <p className="text-gray-600 mb-4">Tu pedido ha sido recibido y está en preparación.</p>
-                        <Button
-                            className="w-full"
-                            onClick={() => setStep('code')}>Volver al inicio</Button>
                     </section>
                 )
             }

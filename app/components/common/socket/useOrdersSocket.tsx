@@ -5,20 +5,25 @@ export interface SocketOrder {
     id: string;
     companyId: string;
     products: { id: string, quantity: number }[];
-    status: "creating" | "pending" | "accepted" | "rejected" | "completed" | 'paid';
+    status: "code" | 'order' | "reviewing" | 'pending' | "accepted" | "rejected" | "completed" | 'paid';
     comments: string[];
+    date: string;
 }
 export interface OrdersSocket {
     orders: SocketOrder[];
-    acceptOrder: (orderId: string) => void;
-    rejectOrder: (orderId: string) => void;
-    completeOrder: (orderId: string) => void;
-    addCommentToOrder: (orderId: string, comment: string) => void;
-    setOrder: (orders: SocketOrder[]) => void;
+    acceptOrder: (order: SocketOrder) => void;
+    rejectOrder: (order: SocketOrder) => void;
+    completeOrder: (order: SocketOrder) => void;
+    addCommentToOrder: (order: SocketOrder, comment: string) => void;
+    setOrders: (orders: SocketOrder[]) => void;
+    restaurantDeleteOrder: (order: SocketOrder) => void;
+    restaurantOrders: SocketOrder[];
+    serveOrder: (order: SocketOrder) => void;
 }
 
 export const useOrdersSocket: () => OrdersSocket = () => {
-    const [orders, setOrder] = useState<SocketOrder[]>([]);
+    const [orders, setOrders] = useState<SocketOrder[]>([]);
+    const [restaurantOrders, setRestaurantOrders] = useState<SocketOrder[]>([]);
     useEffect(() => {
         const companyId = localStorage.getItem("companyId");
         if (!companyId) {
@@ -27,54 +32,128 @@ export const useOrdersSocket: () => OrdersSocket = () => {
         }
         const handleNewOrder = (order: SocketOrder) => {
             console.log("New order received:", order);
-            setOrder((prevOrders) => [...prevOrders, order]);
+            setOrders((prevOrders) => [...prevOrders, order]);
         }
         const handleOrderUpdated = ({ order }: { order: SocketOrder }) => {
             console.log("Order updated:", order);
             console.log("Current orders:", orders);
-            if (orders.some(o => o.id.toString() === order.id.toString())) {
+            if (orders.some(o => (o.id.toString() === order.id.toString())
+                && o.date === order.date)) {
                 console.log("Order already exists, updating it:", order);
-                setOrder((prevOrders) => {
-                    return prevOrders.map((o) => o.id === order.id ? order : o);
+
+                setOrders((prevOrders) => {
+                    return prevOrders.map((previousOrder) => {
+                        if (previousOrder.id === order.id) {
+                            if (previousOrder.date === order.date) {
+                                return order
+                            }
+                            return previousOrder;
+                        }
+                        return previousOrder;
+                    });
                 });
                 return
             }
-            setOrder((prevOrders) => [...prevOrders, order]);
-        }
-        const handleOrderDeleted = (orderId: string) => {
-            console.log("Order deleted:", orderId);
-            setOrder((prevOrders) => prevOrders.filter((o) => o.id !== orderId));
+            setOrders((prevOrders) => [...prevOrders, order]);
         }
 
+        const handleOrderDeleted = ({ order }: { order: SocketOrder }) => {
+            console.log("Order deleted:", order.id, order.date);
+            setOrders(orders.filter((o) => {
+                if (o.id === order.id) {
+                    return o.date !== order.date;
+                }
+                return true;
+            }));
+        }
+        const handleClientConnection = ({ companyId, orderId }: {
+            companyId: string;
+            orderId: string;
+        }) => {
+            const tableOrders = orders.filter(o => o.id === orderId);
+            console.log("Client connected to order:", orderId, "Company ID:", companyId);
+            socket.emit('update-client-table', { orders: tableOrders, companyId, orderId });
+        }
+        const updatePeers = () => {
+            socket.emit('update-peers', {
+                companyId: localStorage.getItem("companyId"),
+                orders: orders
+            })
+        }
 
+        const peersUpdate = (data: { orders: SocketOrder[] }) => {
+            console.log("Peers updated with orders:", data.orders);
+            setOrders(data.orders);
+        }
+        const handleRestaurantOrders = ({ orders }: { orders: SocketOrder[] }) => {
+            console.log("Restaurant orders updated:", orders);
+            setRestaurantOrders(orders);
+        }
+
+        socket.on('peers-update', peersUpdate);
+        socket.on('restaurant-orders', handleRestaurantOrders);
+        socket.on('restaurant-connection', updatePeers);
+        socket.on('client-connection', handleClientConnection);
         socket.on(`new-order`, handleNewOrder)
         socket.on(`order-updated`, handleOrderUpdated)
-        socket.on(`order-deleted`, handleOrderDeleted)
+        socket.on(`order-rejected`, handleOrderDeleted)
+        socket.on('delete-client-order', handleOrderDeleted)
         return () => {
+            console.log("Cleaning up socket listeners");
+            socket.off('delete-client-order', handleOrderDeleted);
+            socket.off('restaurant-orders', handleRestaurantOrders);
+            socket.off('peers-update', peersUpdate);
+            socket.off('restaurant-connection', updatePeers);
+            socket.off('client-connection', handleClientConnection);
             socket.off(`new-order`, handleNewOrder)
             socket.off(`order-updated`, handleOrderUpdated)
-            socket.off(`order-deleted`, handleOrderDeleted)
+            socket.off(`order-rejected`, handleOrderDeleted)
         }
     }, [orders])
-    const acceptOrder = (orderId: string) => {
-        console.log("Accepting order:", orderId);
-        socket.emit('accept-order', { orderId, companyId: localStorage.getItem("companyId") });
+
+
+
+    const acceptOrder = (order: SocketOrder) => {
+        console.log("Accepting order:", order);
+        socket.emit('restaurant-create-order', { order: { ...order, status: "accepted" }, companyId: localStorage.getItem("companyId") });
     }
-    const rejectOrder = (orderId: string) => {
-        console.log("Rejecting order:", orderId);
-        socket.emit('reject-order', { orderId, companyId: localStorage.getItem("companyId") });
-    }
-    const completeOrder = (orderId: string) => {
-        console.log("Completing order:", orderId);
-        socket.emit('complete-order', { orderId, companyId: localStorage.getItem("companyId") });
-    }
-    const addCommentToOrder = (orderId: string, comment: string) => {
-        console.log("Adding comment to order:", orderId, comment);
-        const existingOrder = orders.find(order => order.id === orderId);
-        socket.emit('add-comment', {
+    const rejectOrder = (order: SocketOrder) => {
+        console.log("Rejecting order:", order);
+        socket.emit('reject-order', { order, companyId: localStorage.getItem("companyId") });
+        socket.emit('update-peers', {
             companyId: localStorage.getItem("companyId"),
-            orderId,
-            comment: existingOrder?.comments ? [...existingOrder.comments, `Restaurante: ${comment}`] : [comment]
+            orders: orders
+        })
+    }
+    const restaurantDeleteOrder = (order: SocketOrder) => {
+        console.log("Deleting order:", order);
+        socket.emit('restaurant-delete-order', { orderId: order.id, date: order.date, companyId: localStorage.getItem("companyId") });
+    }
+    const completeOrder = (order: SocketOrder) => {
+        console.log("Completing order:", order);
+        socket.emit('restaurant-update-order', {
+            order: {
+                ...order,
+                status: "completed"
+            }, companyId: localStorage.getItem("companyId")
+        });
+    }
+    const serveOrder = (order: SocketOrder) => {
+        console.log("Serving order:", order);
+        socket.emit('restaurant-update-order', {
+            order: {
+                ...order,
+                status: "paid"
+            }, companyId: localStorage.getItem("companyId")
+        });
+    }
+    const addCommentToOrder = (order: SocketOrder, comment: string) => {
+        console.log("Adding comment to order:", order, comment);
+        socket.emit('order-updated-restaurant', {
+            order: {
+                ...order,
+                comment: order?.comments ? [...order.comments, `Restaurante: ${comment}`] : [comment]
+            }
         });
     }
     return {
@@ -83,6 +162,9 @@ export const useOrdersSocket: () => OrdersSocket = () => {
         rejectOrder,
         completeOrder,
         addCommentToOrder,
-        setOrder
+        setOrders: setOrders,
+        restaurantOrders,
+        restaurantDeleteOrder,
+        serveOrder
     }
 }
