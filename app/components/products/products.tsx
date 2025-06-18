@@ -130,7 +130,7 @@ export default function Products() {
     return (
         <div className="relative h-screen flex flex-col items-center justify-start pt-6">
             <LoadingSpinner isLoading={isLoading} />
-            <div className=" w-full px-16 flex flex-col gap-4">
+            <div className=" w-full px-16 flex flex-col gap-4 max-md:px-2">
 
                 {products.length > 0 &&
                     products.map((product) => (
@@ -146,7 +146,7 @@ export default function Products() {
                 Agregar comida
             </Button>
             <GrayScreen isVisible={isModifying} onClose={() => setIsModifying(false)}>
-                <form onSubmit={submitProduct} className="flex flex-col gap-4 w-96 mx-auto h-fit bg-white px-3 py-3.5 mt-24 shadow rounded-md">
+                <form onSubmit={submitProduct} className="flex flex-col gap-4 w-96 mx-auto h-fit bg-white px-3 py-3.5 mt-24 shadow rounded-md max-sm:w-11/12">
                     <Label htmlFor="name">
                         Nombre:
                         <Input onChange={handleInputChange} id="name" required name="name" value={newProduct?.name}></Input>

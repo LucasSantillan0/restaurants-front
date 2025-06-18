@@ -24,8 +24,15 @@ export const useClientOrderSocket = () => {
         setCompanyId(companyIdFromUrl);
         const handleUpdateOrder = (data: { order: SocketOrder }) => {
             console.log("Order updated:", data);
-
             setOrder(data.order);
+        }
+        const handleOrderFromRestaurant = (data: { order: SocketOrder }) => {
+            console.log("Order updated:", data);
+            console.log("Current order ID:", orderId);
+            console.log("Current order date:", order.date);
+            if (data.order.id === orderId && data.order.date === order.date) {
+                setOrder(data.order);
+            }
         }
         const handleUpdateTable = (data: { orders: SocketOrder[] }) => {
             const { orders } = data;
@@ -35,19 +42,21 @@ export const useClientOrderSocket = () => {
             if (currentOrder) {
                 setOrder(currentOrder);
                 setOrderId(currentOrder.id);
-            } 
-            if(ongoingOrders.length > 0) {
+            }
+            if (ongoingOrders.length > 0) {
                 setOngoingOrders(ongoingOrders);
-            }   
+            }
         }
         socket.on('partner-order-updated', handleUpdateOrder)
+        socket.on('order-updated', handleOrderFromRestaurant)
         socket.on('update-table', handleUpdateTable)
         return () => {
+            socket.off('order-updated', handleOrderFromRestaurant);
             socket.off('update-table', handleUpdateTable);
             socket.off('partner-order-updated', handleUpdateOrder);
         }
-    }, [orderId])
-    
+    }, [orderId,order,setOrder, setOngoingOrders, setCompanyId, setOrder]);
+
 
     interface UpdateOrderOptions { internal: boolean }
     const updateOrder = (order: SocketOrder, options?: UpdateOrderOptions) => {

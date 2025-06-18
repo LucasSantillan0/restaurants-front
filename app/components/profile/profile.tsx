@@ -106,12 +106,12 @@ export default function Profile() {
         
     }
     return (
-        <main className="h-screen flex flex-col">
+        <main className="h-screen flex flex-col max-md:px-4">
             {isLoading && <div className="flex items-center h-full justify-center bg-white ">
 
                 <LoadingSpinner isLoading={isLoading} />
             </div>}
-            {!isLoading && <article className="flex flex-col items-start justify-center bg-white p-8 w-2xl mx-auto mt-14 rounded border-gray-100 border">
+            {!isLoading && <article className="flex flex-col items-start justify-center bg-white p-8 w-2xl mx-auto mt-14 rounded border-gray-100 border max-md:w-full">
                 <div className="flex items-center justify-start gap-4 mb-6 w-full">
                     <input onChange={handleImageChange} type="file" name="image" id="image" className="hidden" />
                     <label htmlFor="image">

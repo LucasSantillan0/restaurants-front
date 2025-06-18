@@ -70,7 +70,7 @@ export const useOrdersSocket: () => OrdersSocket = () => {
             companyId: string;
             orderId: string;
         }) => {
-            const tableOrders = orders.filter(o => o.id === orderId);
+            const tableOrders = restaurantOrders.filter(o => o.id === orderId);
             console.log("Client connected to order:", orderId, "Company ID:", companyId);
             socket.emit('update-client-table', { orders: tableOrders, companyId, orderId });
         }

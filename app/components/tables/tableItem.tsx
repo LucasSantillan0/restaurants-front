@@ -25,7 +25,7 @@ export const TableItem: FC<CreateTableResponse
 
         return (
             <div className="h-full rounded-xl w-xl px-6 py-4  border border-gray-200 flex 
-        flex-row items-start gap-4 bg-white m-auto justify-between">
+        flex-row items-start gap-4 bg-white m-auto justify-between max-md:w-full">
                 <div>
                     <label htmlFor={`id-image-${_id}`} className="cursor-pointer">
 

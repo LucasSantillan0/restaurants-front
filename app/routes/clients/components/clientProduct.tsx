@@ -59,8 +59,10 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
         >
             {isOpen && (<div>
 
-                <div className="absolute top-0 left-0 w-full h-full backdrop-blur-sm  flex items-end justify-center z-30">
-                    <div className="bg-white rounded-t-lg shadow-lg border border-gray-300 border-b-0 max-w-11/12 w-full min-h-10/12 appear-from-bottom">
+                <div className="absolute top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
+                    <div className={`bg-white rounded-t-lg shadow-lg border border-gray-300 border-b-0 max-w-11/12 w-full min-h-10/12 
+                    
+                     `}>
                         <img src={imageUrl} alt="producto banner" className="max-h-44 w-full object-cover rounded-t-lg" height="176px" />
                         <div className="p-4">
 

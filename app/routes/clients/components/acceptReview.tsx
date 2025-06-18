@@ -56,23 +56,23 @@ export const AcceptReview: FC<AcceptReviewProps> = ({ orderId, companyId }) => {
     }, [])
 
     useEffect(() => {
-        if (counter <= 0 && reviewState !== 'none') {
-            socket.emit('send-to-step-review', { orderId, companyId });
-            setReviewState('none');
-            if (intervalId) {
-                clearInterval(intervalId);
-                setIntervalId(null);
-            }
-        }
+          if (counter <= 0 && reviewState !== 'none') {
+              socket.emit('send-to-step-review', { orderId, companyId });
+              setReviewState('none');
+              if (intervalId) {
+                  clearInterval(intervalId);
+                 setIntervalId(null);
+              }
+         }
     }, [counter, reviewState, orderId, companyId, intervalId]);
     if (reviewState === 'none') {
         return null;
     }
     return (
-        <div className="absolute top-0 left-0 w-11/12 h-full backdrop-blur-sm flex items-center justify-center z-30">
+        <div className="absolute top-0 left-0 w-full h-screen backdrop-blur-sm flex items-center justify-center z-30">
             {
                 reviewState === 'accept' ? (
-                    <div className="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center gap-4">
+                    <div className="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center gap-4 w-11/12">
                         <h2 className="text-xl font-bold">Tu compañero de mesa va a enviar el pedido</h2>
                         <span>
                             Si tu pedido es correcto, espera {counter} segundos para que se envíe automáticamente.
@@ -89,7 +89,7 @@ export const AcceptReview: FC<AcceptReviewProps> = ({ orderId, companyId }) => {
 
                     </div>
                 ) : reviewState === 'wait' ? (
-                    <div className="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center gap-4">
+                    <div className="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center gap-4 w-11/12">
                         <h2 className="text-xl font-bold">¡Gracias!</h2>
                         <p>Si tus compañeros de mesa no necesitan más, tu
                             pedido se enviará automáticamente en {counter} segundos.

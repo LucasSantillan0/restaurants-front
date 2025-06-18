@@ -52,7 +52,7 @@ export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, clean
 
 
     return <form onSubmit={onSubmit} className=" mt-4 mx-auto rounded-xl
-     w-xl px-6 py-4 border border-gray-200">
+     w-xl px-6 py-4 border border-gray-200 max-md:w-full">
         <span className=" block mb-2 text-xl font-bold text-gray-900 dark:text-white">
             {
                 data._id?.length ?

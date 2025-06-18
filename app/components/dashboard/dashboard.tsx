@@ -36,15 +36,15 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="h-screen flex flex-col items-center justify-start mt-8">
+        <div className="h-screen flex flex-col items-center justify-start mt-8 px-4 ">
             <header>
-                <span>Ver ordenes</span>
-                <div className="flex gap-2 mt-2">
+                <span className="text-xl block w-full text-center mb-4">Ver ordenes</span>
+                <div className="flex gap-2 mt-2 max-md:flex-wrap">
                     <FilterButton isHighlighted={filter === "pending"} onToggleSelect={(isActive) =>
                         handleFilterClick(isActive, 'pending')
-                    }>Por confirmar</FilterButton>
-                    <FilterButton isHighlighted={filter === "accepted"} onToggleSelect={(isActive) => handleFilterClick(isActive, 'accepted')}>En proceso</FilterButton>
-                    <FilterButton isHighlighted={filter === "completed"} onToggleSelect={(isActive) => handleFilterClick(isActive, 'completed')}>Listas para servir</FilterButton>
+                    }>Pedidos</FilterButton>
+                    <FilterButton isHighlighted={filter === "accepted"} onToggleSelect={(isActive) => handleFilterClick(isActive, 'accepted')}>En cocina</FilterButton>
+                    <FilterButton isHighlighted={filter === "completed"} onToggleSelect={(isActive) => handleFilterClick(isActive, 'completed')}>Para servir</FilterButton>
                 </div>
             </header>
             {filteredOrders.length > 0 ?

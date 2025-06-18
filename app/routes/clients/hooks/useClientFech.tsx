@@ -14,6 +14,10 @@ export const useClientFetch = () => {
         password: "",
         logo: ""
     });
+    const [filteredProducts, setFilteredProducts] = useState<CreateProductResponse[]>([]);
+    const [categories, setCategories] = useState<string[]>([]);
+    const [activeCategory, setActiveCategory] = useState<string | null>(null);
+
     const fetchProducts = async () => {
         const companyId = new URL(window.location.href).searchParams.get("companyId");
         if (!companyId) {
@@ -34,15 +38,25 @@ export const useClientFetch = () => {
         try {
             const response = await getCompany('', companyId);
             setCompany(response);
-
+            setCategories(response.categories);
         } catch (error) {
             console.error("Error fetching company:", error);
         }
     }
+
     useEffect(() => {
         fetchProducts();
         fetchCompany();
     }, [])
 
-    return { products, company};
+    useEffect(() => {
+        if (activeCategory) {
+            const filtered = products.filter(product => product.categories.includes(activeCategory));
+            setFilteredProducts(filtered);
+        } else {
+            setFilteredProducts(products);
+        }
+    }, [products, activeCategory]);
+
+    return {activeCategory,setActiveCategory, products, company, categories, filteredProducts, setFilteredProducts, fetchProducts, fetchCompany };
 }

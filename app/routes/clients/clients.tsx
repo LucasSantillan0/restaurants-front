@@ -10,6 +10,7 @@ import { useIdle } from "./components/idleDetector";
 import { socket } from "~/services/Socket";
 import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import { AcceptReview } from "./components/acceptReview";
+import { AdminListener } from "./components/adminListener";
 
 
 export default function Clients() {
@@ -18,7 +19,7 @@ export default function Clients() {
     const [isPriceVisible, setIsPriceVisible] = useState(false);
     const [comment, setComment] = useState("");
     const { order, updateOrder, orderId, setOrderId, companyId, setOrder, ongoingOrders } = useClientOrderSocket();
-    const { company, products } = useClientFetch()
+    const { activeCategory, setActiveCategory, company, products, categories, filteredProducts } = useClientFetch()
     const [isReviewing, setIsReviewing] = useState(false);
 
     useIdle(companyId, orderId, order);
@@ -90,6 +91,7 @@ export default function Clients() {
     }, [order])
     return (
         <div className="relative">
+            <AdminListener />
             <AcceptReview companyId={companyId} orderId={orderId} />
             <header>
                 <div className="w-full h-44 relative">
@@ -134,8 +136,21 @@ export default function Clients() {
                                 </div>)}
                             </div>
                             <ul className="w-full p-4 box-border list-none h-full">
-                                <span className="text-md  font-bold block mb-4">Nuestra carta:</span>
-                                {products.map(product => (
+                                <div>
+                                    <span className="block mb-2 font-bold">Categorías:</span>
+                                    {categories.map(category => (
+                                        <button onClick={() => activeCategory === category ? setActiveCategory(null) : setActiveCategory(category)}
+                                            key={category}
+                                            className={`
+                                            bg-gray-100 rounded-full px-4 py-2 mr-2 mb-3 hover:bg-gray-200 transition-colors
+                                            duration-100 w-fit
+                                            ${activeCategory === category ? 'bg-white border border-gray-300' : ''}`}>
+                                            <span className="text-gray-600 font-semibold ">{category}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                                <span className="text-md  font-bold block mb-4">Nuestra carta: </span>
+                                {filteredProducts.map(product => (
                                     <ClientProduct
                                         key={product._id}
                                         {...order}
