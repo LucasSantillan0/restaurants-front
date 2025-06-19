@@ -69,7 +69,7 @@ export const AcceptReview: FC<AcceptReviewProps> = ({ orderId, companyId }) => {
         return null;
     }
     return (
-        <div className="absolute top-0 left-0 w-full h-screen backdrop-blur-sm flex items-center justify-center z-30">
+        <div className="fixed top-0 left-0 w-full h-screen backdrop-blur-sm flex items-center justify-center z-30">
             {
                 reviewState === 'accept' ? (
                     <div className="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center gap-4 w-11/12">

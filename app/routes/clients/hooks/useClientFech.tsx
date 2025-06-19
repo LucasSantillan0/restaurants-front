@@ -51,10 +51,12 @@ export const useClientFetch = () => {
 
     useEffect(() => {
         if (activeCategory) {
-            const filtered = products.filter(product => product.categories.includes(activeCategory));
+            const filtered = products
+            .filter(product => product.hasStock)
+            .filter(product => product.categories.includes(activeCategory));
             setFilteredProducts(filtered);
         } else {
-            setFilteredProducts(products);
+            setFilteredProducts(products.filter(p => p.hasStock));
         }
     }, [products, activeCategory]);
 

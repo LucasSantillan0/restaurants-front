@@ -5,6 +5,9 @@ import { Button } from "../common/Button";
 import { LoadingSpinner } from "../common/LoadingSpinner";
 import { Label } from "../common/Label";
 import { Input } from "../common/Input";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faQrcode } from "@fortawesome/free-solid-svg-icons";
+import qrcode from 'qrpng'
 
 export default function Profile() {
     const [company, setCompany] = useState<Company | null>(null);
@@ -81,7 +84,7 @@ export default function Profile() {
             setIsEditing(false);
         }
     }
-    const handleImageChange = async(event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (!file) {
             console.error("No file selected");
@@ -99,11 +102,26 @@ export default function Profile() {
                 console.error("No response received from updateCompanyLogo");
                 return;
             }
-            fetchCompany(); 
+            fetchCompany();
         } catch (error) {
             console.error("Error updating company logo:", error);
         }
-        
+
+    }
+    const downloadQRCode = () => {
+        const companyId = localStorage.getItem("companyId");
+        if (!companyId) {
+            console.error("No companyId found in localStorage");
+            return;
+        }
+        const qrCodeUrl = `${window.location.origin}/clientes?companyId=${companyId}`;
+        const link = document.createElement('a');
+        const uint8array = qrcode(qrCodeUrl);
+        link.href = 'data:image/png;base64,' + btoa(String.fromCharCode.apply(null, Array.from(uint8array)));
+        link.download = 'qr-code.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     }
     return (
         <main className="h-screen flex flex-col max-md:px-4">
@@ -135,6 +153,11 @@ export default function Profile() {
                 </div>
             </article>
             }
+            <Button onClick={() => downloadQRCode()} className="mt-4 max-w-2xl mx-auto max-md:w-full"><div className="">
+                <FontAwesomeIcon  size="1x" icon={faQrcode} className="mr-4"></FontAwesomeIcon>
+                <span>
+                    Descargar QR
+                </span></div></Button>
             {
                 isEditing && <form onSubmit={handleSubmit} action="" className="flex flex-col items-start justify-center bg-white p-8 w-2xl mx-auto mt-4 rounded border-gray-100 border">
                     <Label htmlFor="name" >

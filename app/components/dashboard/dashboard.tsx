@@ -23,7 +23,7 @@ export default function Dashboard() {
         restaurantOrders,
         restaurantDeleteOrder,
         serveOrder
-     } = useFatherSocket()
+    } = useFatherSocket()
 
     const { filter, filteredOrders, setFilter } = useFilter(orders, restaurantOrders)
 
@@ -38,7 +38,6 @@ export default function Dashboard() {
     return (
         <div className="h-screen flex flex-col items-center justify-start mt-8 px-4 ">
             <header>
-                <span className="text-xl block w-full text-center mb-4">Ver ordenes</span>
                 <div className="flex gap-2 mt-2 max-md:flex-wrap">
                     <FilterButton isHighlighted={filter === "pending"} onToggleSelect={(isActive) =>
                         handleFilterClick(isActive, 'pending')
@@ -47,22 +46,25 @@ export default function Dashboard() {
                     <FilterButton isHighlighted={filter === "completed"} onToggleSelect={(isActive) => handleFilterClick(isActive, 'completed')}>Para servir</FilterButton>
                 </div>
             </header>
-            {filteredOrders.length > 0 ?
-                filteredOrders.map((order) => (
-                    <Order
-                        companyProducts={products}
-                        orders={[...orders, ...restaurantOrders]}
-                        tables={tables}
-                        key={`${order.id}-${order.date}`}
-                        acceptOrder={acceptOrder}
-                        rejectOrder={rejectOrder}
-                        completeOrder={completeOrder}
-                        addCommentToOrder={addCommentToOrder}
-                        setOrders={setOrders}
-                        restaurantDeleteOrder={restaurantDeleteOrder}
-                        serveOrder={serveOrder}
-                        {...order} />
-                )) : 'No hay ordenes'}
+            <section className="flex flex-row flex-wrap justify-start items-start gap-4 mt-4 w-full max-w-6xl">
+
+                {filteredOrders.length > 0 ?
+                    filteredOrders.map((order) => (
+                        <Order
+                            companyProducts={products}
+                            orders={[...orders, ...restaurantOrders]}
+                            tables={tables}
+                            key={`${order.id}-${order.date}`}
+                            acceptOrder={acceptOrder}
+                            rejectOrder={rejectOrder}
+                            completeOrder={completeOrder}
+                            addCommentToOrder={addCommentToOrder}
+                            setOrders={setOrders}
+                            restaurantDeleteOrder={restaurantDeleteOrder}
+                            serveOrder={serveOrder}
+                            {...order} />
+                    )) : <span className="text-lg mt-12 text-gray-600">No hay ordenes</span>}
+            </section>
         </div>
     );
 }

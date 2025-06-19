@@ -44,7 +44,7 @@ export default function Tables() {
         fetchTables();
     }, [])
     return (
-        <main>
+        <main className="w-full">
             <LoadingSpinner isLoading={isLoading} />
             <div className=" flex flex-col w-full items-start justify-center  p-4 gap-4 mt-4 max-md:px-4">
 

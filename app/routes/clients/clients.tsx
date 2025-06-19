@@ -4,13 +4,21 @@ import { useClientSocket } from "~/components/common/socket/useSocket";
 import { useClientFetch } from "./hooks/useClientFech";
 import { ClientProduct } from "./components/clientProduct";
 import banner from "~/assets/banner.jpg";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { getTables } from "~/services/Tables";
 import { useIdle } from "./components/idleDetector";
 import { socket } from "~/services/Socket";
 import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import { AcceptReview } from "./components/acceptReview";
 import { AdminListener } from "./components/adminListener";
+import type { Route } from "./+types/clients";
+
+export function meta({ }: Route.MetaArgs) {
+    return [
+        { title: "Foodx" },
+        { name: "description", content: "Gestor de restaurantes" },
+    ];
+}
 
 
 export default function Clients() {
@@ -23,8 +31,9 @@ export default function Clients() {
     const [isReviewing, setIsReviewing] = useState(false);
 
     useIdle(companyId, orderId, order);
-    const verifyTableCode = async () => {
+    const verifyTableCode = async (e:FormEvent) => {
         try {
+            e.preventDefault();
             const companyId = new URL(window.location.href).searchParams.get("companyId");
             if (!companyId) {
                 throw new Error("Company ID is required");
@@ -103,12 +112,14 @@ export default function Clients() {
                     <img src={company.logo} alt="Company Logo" width={100}
                         className=" ml-6 -translate-y-8 relative aspect-square rounded object-cover "
                     />
-                    <h1 className="text-3xl font-bold text-gray-700 mt-4 capitalize">{company.name}</h1>
+                    <h1 className="text-3xl font-bold text-gray-900 mt-4 capitalize">{company.name}</h1>
                 </div>
             </header>
             {order.status === 'code' && (
-                <section className="flex flex-col items-center justify-center">
-                    <h2 className="text-2xl font-bold mb-4">Ingresa el código de tu mesa</h2>
+                <section className="flex flex-col items-center justify-center w-full">
+                    <h2 className="text-2xl font-bold mb-4 text-gray-800 ">Ingresa el código de tu mesa</h2>
+                    <form action="" onSubmit={verifyTableCode} className="flex flex-col items-center justify-center">
+
                     <input
                         value={orderId}
                         onChange={(e) => setOrderId(e.target.value)}
@@ -116,7 +127,8 @@ export default function Clients() {
                         placeholder="Código de la mesa"
                         className="border border-gray-300 rounded-lg p-2 mb-4 w-64 focus:outline-red-400"
                     />
-                    <Button onClick={(e) => { verifyTableCode() }}>Comenzar a pedir</Button>
+                    <Button type="submit">Comenzar a pedir</Button>
+                    </form>
                 </section>
             )}
             {order.status === "order" &&
@@ -257,6 +269,17 @@ export default function Clients() {
                                 </div>
                             )
                         }
+                    </section>
+                )
+            }
+            {
+                order.status === 'paid' && (
+                    <section className="flex flex-col items-center justify-center h-full px-4">
+                        <h2 className="text-2xl font-bold mb-4">
+                            Muchas gracias</h2>
+                        <p className="text-gray-600 mb-4">
+                            Vuelva pronto</p>
+                        
                     </section>
                 )
             }

@@ -109,7 +109,7 @@ export const useOrdersSocket: () => OrdersSocket = () => {
             socket.off(`order-updated`, handleOrderUpdated)
             socket.off(`order-rejected`, handleOrderDeleted)
         }
-    }, [orders])
+    }, [orders, restaurantOrders])
 
 
 

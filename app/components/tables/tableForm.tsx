@@ -56,7 +56,7 @@ export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, clean
         <span className=" block mb-2 text-xl font-bold text-gray-900 dark:text-white">
             {
                 data._id?.length ?
-                    `Modificar mesa ${data.name}` :
+                    `Modificar mesa: ${data.name}` :
                     `Crear nueva mesa`
             }
 

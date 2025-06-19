@@ -7,10 +7,13 @@ import { useSocket } from "~/components/common/socket/useSocket";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faHamburger } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
+import { useCompanyPing } from "~/components/common/hooks/useCompanyPing";
+
+
 export function meta({ }: Route.MetaArgs) {
     return [
-        { title: "New React Router App" },
-        { name: "description", content: "Welcome to React Router!" },
+        { title: "Foodx - Administrador" },
+        { name: "description", content: "Gestor de restaurantes" },
     ];
 }
 
@@ -19,6 +22,7 @@ export function loader({ context }: Route.LoaderArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
+    useCompanyPing()
     const ordersSocket = useOrdersSocket()
     const [isMenuVisible, setIsMenuVisible] = useState(false);
     const toggleMenu = () => {

@@ -120,3 +120,17 @@ export const updateCompanyLogo = async (token: string, companyId: string, file: 
     }
     return response.json();
 }
+
+export const companyPing = async (token:string) => {
+    const response = await fetch(`${environment.apiUrl}/companies/ping`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            'x-token': token,
+        },
+    });
+    if (!response.ok) {
+        throw new Error("Ping failed");
+    }
+    return response.json();
+}

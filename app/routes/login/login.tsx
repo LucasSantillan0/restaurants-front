@@ -37,9 +37,9 @@ export default function Login() {
     }
 
     return (
-        <main className="h-screen flex flex-col items-center center  mt-28">
+        <main className="h-screen flex flex-col items-center center  mt-28 px-4 box-border">
             <img src={foodx} alt="foodx logo" width={240} />
-            <form onSubmit={onSubmit} action="" className="flex flex-col gap-4 w-96 mx-auto mt-4">
+            <form onSubmit={onSubmit} action="" className="flex flex-col gap-4 w-96 mx-auto mt-4 max-w-full">
                 <Label htmlFor="email" className="text-gray-700">Correo electrónico
 
                     <Input type="email" name="email" className="outline-0  border border-gray-300" />

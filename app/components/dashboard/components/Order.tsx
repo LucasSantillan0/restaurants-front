@@ -44,10 +44,10 @@ export const Order: FC<OrderProps> = ({ acceptOrder,
     }
 
     return (
-        <div className="bg-white p-6 m-4 rounded border border-gray-300 max-w-md w-full">
-            <h2 className="text-xl font-semibold">Mesa: {
+        <div className="bg-white p-6 mt-4 rounded border border-gray-300 max-w-md w-full">
+            <span className="text-xl font-semibold">Mesa: {
                 order.tables.length > 0 ? order.tables.map(t => t.name).join(", ") : "Sin mesa"
-            }</h2>
+            }</span>
             <p className={`
                 ${order.status === 'pending' ? 'text-yellow-500' :
                     order.status === 'accepted' ? 'text-green-500' :
@@ -56,6 +56,13 @@ export const Order: FC<OrderProps> = ({ acceptOrder,
                                 order.status === 'paid' ? 'text-gray-500' :
                                     'text-gray-500'}
                 `}>Estado: {getOrderStatus()}</p>
+            <span className="text-gray-500 my-1 block">
+                {new Date(Number(order.date)).toLocaleTimeString('es-ES', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                })}
+            </span>
             <div className="text-gray-400"> {
                 order.products.map(p => {
                     const product = companyProducts?.find(cp => cp._id === p.id);

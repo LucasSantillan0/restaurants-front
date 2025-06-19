@@ -1,3 +1,5 @@
+import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState, type FC, type MouseEvent, type MouseEventHandler } from "react";
 import { Button } from "~/components/common/Button";
 import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
@@ -59,7 +61,7 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
         >
             {isOpen && (<div>
 
-                <div className="absolute top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
+                <div className="fixed top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
                     <div className={`bg-white rounded-t-lg shadow-lg border border-gray-300 border-b-0 max-w-11/12 w-full min-h-10/12 
                     
                      `}>
@@ -97,42 +99,41 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                     </div>
                 </div>
             </div>)}
-            <div>
+            <div className="flex flex-row items-start justify-start w-full max-w-3/4 gap-0">
                 <img src={imageUrl} alt={`Producto ${name}`} className="rounded-l-lg max-w-28 h-full object-cover min-h-32" />
-            </div>
-            <div className="overflow-hidden max-w-full h-1/4 px-1">
-                <span className="block font-semibold text-lg mb-1 mt-1 max-h-lh overflow-hidden">
-                    {name}
-                </span>
-                <span className="block  text-sm text-gray-600 mb-1 mt-1 max-h-lh overflow-hidden">
-                    {description}
-                </span>
-                <span className={`block text-gray-500 text-sm mb-1 
-                    ${products.find(p => p.id === productId)?.quantity ? 'mb-1' : 'mb-4'}`}>
-                    $ {price}
-                </span>
-                <span className="block text-gray-500 text-sm mb-4">
-                    {(() => {
-                        const quantity = products.find(p => p.id === productId)?.quantity || 0;
-                        return quantity && quantity > 0 ? (
-                            `${quantity} unidades pedidas`
-                        ) : '';
-                    })()}
-                </span>
+                <div className="overflow-hidden max-w-full pl-4">
 
+                    <span className="block font-semibold text-lg mb-1 mt-3  overflow-hidden">
+                        {name}
+                    </span>
+
+                    <span className={`block text-gray-500 text-sm mb-1 
+                    ${products.find(p => p.id === productId)?.quantity ? 'mb-1' : 'mb-4'}`}>
+                        $ {price}
+                    </span>
+                    <span className="block text-gray-500 text-sm mb-4">
+                        {(() => {
+                            const quantity = products.find(p => p.id === productId)?.quantity || 0;
+                            return quantity && quantity > 0 ? (
+                                `${quantity} unidades pedidas`
+                            ) : '';
+                        })()}
+                    </span>
+                </div>
             </div>
+
             <div className="min-w-14 flex flex-col gap-2 items-center justify-between mr-2 my-4 ">
                 <Button
                     onClick={addProductToOrder}
                 >
-                    + 1
+                    <FontAwesomeIcon icon={faPlus} size="1x" />
                 </Button>
                 {products.some(p => p.id === productId) && <Button
                     className=""
                     onClick={removeProductFromOrder}
                     variant="secondary"
                 >
-                    - 1
+                    <FontAwesomeIcon icon={faMinus} size="1x" />
                 </Button>}
             </div>
         </li>
