@@ -10,6 +10,7 @@ route(
     route('/dashboard/products', 'components/products/products.tsx'),
     route('/dashboard/tables', 'components/tables/tables.tsx'),
     route('/dashboard/profile', 'components/profile/profile.tsx'),
+    route('/dashboard/qrs', 'routes/qrs/qrs.tsx'),
     ]
 ),
 route('/login', 'routes/login/login.tsx'),

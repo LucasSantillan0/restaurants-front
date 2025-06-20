@@ -57,6 +57,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                     ${isMenuVisible ? "h-40" : " h-0"}`}>
 
                     <NavLink to="/dashboard" className='transition-colors hover:text-gray-500 active:text-gray-500'>Pedidos</NavLink>
+                    <NavLink to="/dashboard/qrs" className='transition-colors hover:text-gray-500 active:text-gray-500'>QRs</NavLink>
                     <NavLink to="/dashboard/products" className='transition-colors hover:text-gray-500 active:text-gray-500'>Productos</NavLink>
                     <NavLink to="/dashboard/tables"className='transition-colors hover:text-gray-500 active:text-gray-500'>Mesas</NavLink>
                     <NavLink to="/dashboard/profile"className='transition-colors hover:text-gray-500 active:text-gray-500'>Perfil</NavLink>
