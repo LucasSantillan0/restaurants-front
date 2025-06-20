@@ -8,7 +8,9 @@ export interface SocketOrder {
     status: "code" | 'order' | "reviewing" | 'pending' | "accepted" | "rejected" | "completed" | 'paid';
     comments: string[];
     date: string;
+    tableId: string;
 }
+export interface TableQR { tableId: string; orderId: string }
 export interface OrdersSocket {
     orders: SocketOrder[];
     acceptOrder: (order: SocketOrder) => void;
@@ -19,6 +21,7 @@ export interface OrdersSocket {
     restaurantDeleteOrder: (order: SocketOrder) => void;
     restaurantOrders: SocketOrder[];
     serveOrder: (order: SocketOrder) => void;
+
 }
 
 export const useOrdersSocket: () => OrdersSocket = () => {
@@ -38,16 +41,13 @@ export const useOrdersSocket: () => OrdersSocket = () => {
             console.log("Order updated:", order);
             console.log("Current orders:", orders);
             if (orders.some(o => (o.id.toString() === order.id.toString())
-                && o.date === order.date)) {
+            )) {
                 console.log("Order already exists, updating it:", order);
 
                 setOrders((prevOrders) => {
                     return prevOrders.map((previousOrder) => {
                         if (previousOrder.id === order.id) {
-                            if (previousOrder.date === order.date) {
-                                return order
-                            }
-                            return previousOrder;
+                            return order
                         }
                         return previousOrder;
                     });
@@ -57,13 +57,12 @@ export const useOrdersSocket: () => OrdersSocket = () => {
             setOrders((prevOrders) => [...prevOrders, order]);
         }
 
+
         const handleOrderDeleted = ({ order }: { order: SocketOrder }) => {
             console.log("Order deleted:", order.id, order.date);
             setOrders(orders.filter((o) => {
-                if (o.id === order.id) {
-                    return o.date !== order.date;
-                }
-                return true;
+
+                return o.id !== order.id;
             }));
         }
         const handleClientConnection = ({ companyId, orderId }: {
@@ -109,7 +108,7 @@ export const useOrdersSocket: () => OrdersSocket = () => {
             socket.off(`order-updated`, handleOrderUpdated)
             socket.off(`order-rejected`, handleOrderDeleted)
         }
-    }, [orders, restaurantOrders])
+    }, [orders, restaurantOrders, setOrders, setRestaurantOrders,]);
 
 
 
@@ -165,6 +164,6 @@ export const useOrdersSocket: () => OrdersSocket = () => {
         setOrders: setOrders,
         restaurantOrders,
         restaurantDeleteOrder,
-        serveOrder
+        serveOrder,
     }
 }

@@ -22,7 +22,7 @@ export default function Dashboard() {
         setOrders: setOrders,
         restaurantOrders,
         restaurantDeleteOrder,
-        serveOrder
+        serveOrder,
     } = useFatherSocket()
 
     const { filter, filteredOrders, setFilter } = useFilter(orders, restaurantOrders)

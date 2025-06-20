@@ -58,8 +58,8 @@ export const useClientSocket = () => {
         };
     }, []);
 
-    const connect = (tableId: string, companyId: string, date:string) => {
-        socket.emit('join', { role: "client", companyId, orderId: tableId , date});
+    const connect = (orderId: string, companyId: string, date:string, tableId:string) => {
+        socket.emit('join', { role: "client", companyId, orderId, tableId , date});
     }
 
     return { connect }

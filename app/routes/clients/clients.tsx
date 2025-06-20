@@ -12,6 +12,7 @@ import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import { AcceptReview } from "./components/acceptReview";
 import { AdminListener } from "./components/adminListener";
 import type { Route } from "./+types/clients";
+import { LoadingSpinner } from "~/components/common/LoadingSpinner";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -31,19 +32,23 @@ export default function Clients() {
     const [isReviewing, setIsReviewing] = useState(false);
 
     useIdle(companyId, orderId, order);
-    const verifyTableCode = async (e:FormEvent) => {
+    const verifyTableCode = async () => {
         try {
-            e.preventDefault();
-            const companyId = new URL(window.location.href).searchParams.get("companyId");
-            if (!companyId) {
-                throw new Error("Company ID is required");
+            const searchParams = new URL(window.location.href).searchParams
+            const companyId = searchParams.get("companyId");
+            const orderId = searchParams.get("orderId");
+            const tableId = searchParams.get("tableId");
+            if (!companyId || !orderId || !tableId) {
+                throw new Error("Missing required parameters: companyId, orderId, or tableId");
             }
+
             const response = await getTables("", companyId)
-            if (response.some(table => table.code.toString() === orderId.toString())) {
+            if (response.some(table => table._id.toString() === tableId.toString())) {
                 const date = Date.now().toString();
-                setOrder({ ...order, id: orderId, companyId, status: 'order', date });
+                setOrder({ ...order, id: orderId, companyId, date, tableId });
+                setOrderId(orderId);
                 console.log("Table code verified successfully, date is :", order.date);
-                connect(orderId, companyId, date);
+                connect(orderId, companyId, date, tableId);
             }
         } catch (error) {
             console.error("Error verifying table code:", error);
@@ -60,7 +65,8 @@ export default function Clients() {
                 status: 'code',
                 products: [],
                 comments: [],
-                date: ''
+                date: '',
+                tableId: ''
             }, { internal: true });
             setIsReviewing(false)
         }
@@ -82,13 +88,24 @@ export default function Clients() {
                 comments: [...order.comments, comment],
             });
         }
+        const handleVerifiedQr = () => {
+            if (order.status === 'code') {
+                setOrder({
+                    ...order,
+                    status: 'order',
+                    comments: [],
+                })
+            }
+        }
 
+        socket.on("qr-verified", handleVerifiedQr);
         socket.on('start-sharing-order', handleShareOrder);
         socket.on('restart', handleRestart);
         socket.on('receive-order', handleReceiveOrder);
         socket.on('step-review', handleStepReview);
         return () => {
             socket.off('step-review', handleStepReview);
+            socket.off("qr-verified", handleVerifiedQr);
             socket.off('receive-order', handleReceiveOrder);
             socket.off('start-sharing-order', handleShareOrder);
             socket.off('restart', handleRestart);
@@ -98,6 +115,10 @@ export default function Clients() {
     useEffect(() => {
         console.log("Order :", order);
     }, [order])
+
+    useEffect(() => {
+        verifyTableCode()
+    }, []);
     return (
         <div className="relative">
             <AdminListener />
@@ -117,18 +138,9 @@ export default function Clients() {
             </header>
             {order.status === 'code' && (
                 <section className="flex flex-col items-center justify-center w-full">
-                    <h2 className="text-2xl font-bold mb-4 text-gray-800 ">Ingresa el código de tu mesa</h2>
-                    <form action="" onSubmit={verifyTableCode} className="flex flex-col items-center justify-center">
-
-                    <input
-                        value={orderId}
-                        onChange={(e) => setOrderId(e.target.value)}
-                        type="text"
-                        placeholder="Código de la mesa"
-                        className="border border-gray-300 rounded-lg p-2 mb-4 w-64 focus:outline-red-400"
-                    />
-                    <Button type="submit">Comenzar a pedir</Button>
-                    </form>
+                    <h2 className="text-xl font-bold mb-4 text-gray-800 ">Estamos verificando el QR</h2>
+                    <span className="text-gray-600 text-sm"> Por favor espere un momento</span>
+                    <LoadingSpinner isLoading={true}></LoadingSpinner>
                 </section>
             )}
             {order.status === "order" &&
@@ -279,7 +291,7 @@ export default function Clients() {
                             Muchas gracias</h2>
                         <p className="text-gray-600 mb-4">
                             Vuelva pronto</p>
-                        
+
                     </section>
                 )
             }

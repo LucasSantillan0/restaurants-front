@@ -119,10 +119,7 @@ export const Order: FC<OrderProps> = ({ acceptOrder,
                             if (!['code', 'order', 'pending'].includes(o.status)) {
                                 return false
                             }
-                            if (o.id === order.id) {
-                                return o.date !== order.date;
-                            }
-                            return true;
+                            return o.date !== order.date;
                         }));
                         rejectOrder(order);
                     }}>Rechazar pedido</Button>}

@@ -12,7 +12,8 @@ export const useClientOrderSocket = () => {
         status: "code",
         products: [],
         comments: [""],
-        date: ''
+        date: '',
+        tableId: ''
     })
 
     useEffect(() => {
@@ -30,7 +31,7 @@ export const useClientOrderSocket = () => {
             console.log("Order updated:", data);
             console.log("Current order ID:", orderId);
             console.log("Current order date:", order.date);
-            if (data.order.id === orderId && data.order.date === order.date) {
+            if (data.order.id === orderId) {
                 setOrder(data.order);
             }
         }
@@ -55,7 +56,7 @@ export const useClientOrderSocket = () => {
             socket.off('update-table', handleUpdateTable);
             socket.off('partner-order-updated', handleUpdateOrder);
         }
-    }, [orderId,order,setOrder, setOngoingOrders, setCompanyId, setOrder]);
+    }, [orderId, order, setOrder, setOngoingOrders, setCompanyId, setOrder]);
 
 
     interface UpdateOrderOptions { internal: boolean }
