@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 import type { TableQR } from "./useOrdersSocket";
 import { socket } from "~/services/Socket";
 
+export interface UseQRsReturnType {
+    qrs: TableQR[];
+    setQrs: (qrs: TableQR[]) => void;
+}
+
 export const useQRs = () => {
     const [qrs, setQrs] = useState<TableQR[]>([]);
 
