@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faHamburger } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import { useCompanyPing } from "~/components/common/hooks/useCompanyPing";
+import { useQRs } from "~/components/common/socket/useQRs";
 
 
 export function meta({ }: Route.MetaArgs) {
@@ -29,6 +30,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         setIsMenuVisible(!isMenuVisible);
     }
     useSocket(ordersSocket.orders, ordersSocket.setOrders);
+    const qrSocket = useQRs()
     return <main className="h-screen flex flex-col">
 
         <nav className="flex flex-row
@@ -62,7 +64,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </div>
         </nav>
         <section className="">
-            <Outlet context={{ ...ordersSocket }} />
+            <Outlet context={{ ...ordersSocket, ...qrSocket }} />
 
         </section>
     </main>
