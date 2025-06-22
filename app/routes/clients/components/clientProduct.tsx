@@ -1,4 +1,5 @@
-import { faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faBackward, faBackwardStep, faHandBackFist, faMinus, faPlus, faStepBackward } from "@fortawesome/free-solid-svg-icons";
+import { faBackspace } from "@fortawesome/free-solid-svg-icons/faBackspace";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState, type FC, type MouseEvent, type MouseEventHandler } from "react";
 import { Button } from "~/components/common/Button";
@@ -61,7 +62,19 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
         >
             {isOpen && (<div>
 
-                <div className="fixed top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
+                <div
+                    onClick={(e) => {
+                        console.log('cerrar modal');
+                        console.log('isOpen', isOpen);
+                        e.stopPropagation();
+                        setIsOpen(false)
+                    }}
+                    className="fixed top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
+                    <button className="absolute top-4 left-4 border border-gray-700 rounded-lg py-1 px-2" onClick={(e) => {
+
+                    }}>
+                        <FontAwesomeIcon icon={faArrowLeft} color="#364153" size="1x" />
+                    </button>
                     <div className={`bg-white rounded-t-lg shadow-lg border border-gray-300 border-b-0 max-w-11/12 w-full min-h-10/12 
                     
                      `}>
@@ -88,12 +101,6 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                             </div>
                             <div>
 
-                                <Button className="w-full" variant="secondary" onClick={(e) => {
-                                    console.log('cerrar modal');
-                                    console.log('isOpen', isOpen);
-                                    e.stopPropagation();
-                                    setIsOpen(false)
-                                }}>Cerrar</Button>
                             </div>
                         </div>
                     </div>
@@ -103,7 +110,7 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                 <img src={imageUrl} alt={`Producto ${name}`} className="rounded-l-lg max-w-28 h-full object-cover min-h-32" />
                 <div className="overflow-hidden max-w-full pl-4">
 
-                    <span className="block font-semibold text-lg mb-1 mt-3  overflow-hidden">
+                    <span className="block font-semibold text-md mb-1 mt-3  overflow-hidden">
                         {name}
                     </span>
 

@@ -147,7 +147,7 @@ export default function Clients() {
                                     </ul>
                                 </div>)}
                             </div>
-                            <ul className="w-full p-4 box-border list-none h-full">
+                            <ul className="w-full px-4 box-border list-none h-full">
                                 <div>
                                     <span className="block mb-2 font-bold">Categorías:</span>
                                     {categories.map(category => (
