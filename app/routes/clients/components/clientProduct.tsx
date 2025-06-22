@@ -70,8 +70,8 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                         setIsOpen(false)
                     }}
                     className="fixed top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
-                    <button className="absolute top-4 left-4 border border-gray-700 rounded-lg py-1 px-2" onClick={(e) => {
-
+                    <button className="absolute top-4 left-4 border border-gray-700 rounded-lg py-1 px-2 bg-white" onClick={(e) => {
+                        e.preventDefault()
                     }}>
                         <FontAwesomeIcon icon={faArrowLeft} color="#364153" size="1x" />
                     </button>

@@ -12,6 +12,8 @@ import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import { AcceptReview } from "./components/acceptReview";
 import { AdminListener } from "./components/adminListener";
 import type { Route } from "./+types/clients";
+import { useFallbackImage } from "~/components/common/hooks/useFallbackImage";
+import { LoadingSpinner } from "~/components/common/LoadingSpinner";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -31,7 +33,7 @@ export default function Clients() {
     const [isReviewing, setIsReviewing] = useState(false);
 
     useIdle(companyId, orderId, order);
-    const verifyTableCode = async (e:FormEvent) => {
+    const verifyTableCode = async (e: FormEvent) => {
         try {
             e.preventDefault();
             const companyId = new URL(window.location.href).searchParams.get("companyId");
@@ -98,6 +100,8 @@ export default function Clients() {
     useEffect(() => {
         console.log("Order :", order);
     }, [order])
+
+    const { isLoaded, onLoad } = useFallbackImage()
     return (
         <div className="relative">
             <AdminListener />
@@ -105,14 +109,23 @@ export default function Clients() {
             <header>
                 <div className="w-full h-44 relative">
                     <div className="backdrop-blur-xs absolute w-full h-44 z-10 "></div>
-                    <img src={banner} alt="Banner" className="w-full h-44 object-cover absolute " />
+                    <img
+                        src={banner} alt="Banner" className="w-full h-44 object-cover absolute " />
                 </div>
-                <div className=" -mt-4 z-20 relative rounded-t-lg bg-white flex gap-4">
-
-                    <img src={company.logo} alt="Company Logo" width={100}
-                        className=" ml-6 -translate-y-8 relative aspect-square rounded object-cover "
+                <div className=" -mt-4 z-20 relative rounded-t-lg bg-white flex gap-4 h-fit">
+                    <img src={company.logo} alt="Company Logo" width={100} onLoad={onLoad}
+                        className={`ml-6 -translate-y-8 relative aspect-square rounded object-cover 
+                            ${isLoaded ? 'block' : 'hidden'}
+                            `}
                     />
-                    <h1 className="text-3xl font-bold text-gray-900 mt-4 capitalize">{company.name}</h1>
+                    {!isLoaded && (
+                        <div className={`ml-6 w-24 h-24 -translate-y-8 relative aspect-square rounded object-cover 
+                            
+                            `}> 
+                            <LoadingSpinner isLoading={true}></LoadingSpinner>
+                        </div>
+                    )}
+                    <h1 className="text-3xl font-bold text-gray-900 mt-4 capitalize block h-fit">{company.name}</h1>
                 </div>
             </header>
             {order.status === 'code' && (
@@ -120,14 +133,14 @@ export default function Clients() {
                     <h2 className="text-2xl font-bold mb-4 text-gray-800 ">Ingresa el código de tu mesa</h2>
                     <form action="" onSubmit={verifyTableCode} className="flex flex-col items-center justify-center">
 
-                    <input
-                        value={orderId}
-                        onChange={(e) => setOrderId(e.target.value)}
-                        type="text"
-                        placeholder="Código de la mesa"
-                        className="border border-gray-300 rounded-lg p-2 mb-4 w-64 focus:outline-red-400"
-                    />
-                    <Button type="submit">Comenzar a pedir</Button>
+                        <input
+                            value={orderId}
+                            onChange={(e) => setOrderId(e.target.value)}
+                            type="text"
+                            placeholder="Código de la mesa"
+                            className="border border-gray-300 rounded-lg p-2 mb-4 w-64 focus:outline-red-400"
+                        />
+                        <Button type="submit">Comenzar a pedir</Button>
                     </form>
                 </section>
             )}
@@ -279,7 +292,7 @@ export default function Clients() {
                             Muchas gracias</h2>
                         <p className="text-gray-600 mb-4">
                             Vuelva pronto</p>
-                        
+
                     </section>
                 )
             }
