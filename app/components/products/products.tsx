@@ -128,7 +128,7 @@ export default function Products() {
 
 
     return (
-        <div className="relative h-screen flex flex-col items-center justify-start pt-6">
+        <div className="relative min-h-screen flex flex-col items-center justify-start pt-6 ">
             <LoadingSpinner isLoading={isLoading} />
             <div className=" w-full px-16 flex flex-col gap-4 max-md:px-2">
 
@@ -142,7 +142,7 @@ export default function Products() {
                     <p className="text-gray-500">No hay productos aún.</p>
                 </div>
             )}
-            <Button onClick={() => setIsModifying(!isModifying)} className="mt-4">
+            <Button onClick={() => setIsModifying(!isModifying)} className="mt-4 mb-6">
                 Agregar comida
             </Button>
             <GrayScreen isVisible={isModifying} onClose={() => setIsModifying(false)}>
@@ -163,7 +163,7 @@ export default function Products() {
                         Categorías (separadas por comas):
                         <Input onChange={handleInputChange} value={newProduct?.categories} id="categories" name="categories" required></Input>
                     </Label>
-                    <Button type="submit" className="mt-4">
+                    <Button type="submit" className="mt-4" disabled={isSaving } >
                         {
                             isLoading ? "Guardando" : isEditing ? "Actualizar" :
                                 "Guardar"}

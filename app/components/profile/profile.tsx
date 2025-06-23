@@ -53,7 +53,7 @@ export default function Profile() {
             .filter(cat => cat !== "");
         const password = formData.get("password") as string;
         if (!name || !description || !categories.length || !password) {
-            console.error("All fields are required");
+            alert("Por favor, completa todos los campos.");
             return;
         }
         setIsSaving(true);
@@ -78,6 +78,7 @@ export default function Profile() {
             fetchCompany(); // Refresh company data after update
         } catch (error) {
             console.error("Error updating company data:", error);
+            alert("Error al actualizar los datos de la empresa. Asegurate de haber ingresado bien los datos.");
         }
         finally {
             setIsSaving(false);
@@ -124,7 +125,7 @@ export default function Profile() {
         document.body.removeChild(link);
     }
     return (
-        <main className="h-screen flex flex-col max-md:px-4">
+        <main className="h-screen flex flex-col max-md:px-4 box-border">
             {isLoading && <div className="flex items-center h-full justify-center bg-white ">
 
                 <LoadingSpinner isLoading={isLoading} />
@@ -159,7 +160,7 @@ export default function Profile() {
                     Descargar QR
                 </span></div></Button>
             {
-                isEditing && <form onSubmit={handleSubmit} action="" className="flex flex-col items-start justify-center bg-white p-8 w-2xl mx-auto mt-4 rounded border-gray-100 border">
+                isEditing && <form onSubmit={handleSubmit} action="" className="max-md:w-full flex flex-col items-start justify-center bg-white p-8 w-2xl mx-auto mt-4 rounded border-gray-100 border">
                     <Label htmlFor="name" >
                         Nombre:
                         <Input required name="name" id="name" defaultValue={company?.name}></Input>
