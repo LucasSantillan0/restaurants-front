@@ -6,14 +6,17 @@ import { Button } from "~/components/common/Button";
 import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import type { CreateProductResponse } from "~/services/Products";
 
-export interface ClientProductProps extends SocketOrder, CreateProductResponse {
+export interface ClientProductProps extends SocketOrder {
     updateOrder: (order: SocketOrder) => void;
+    setCurrentProduct: (product: CreateProductResponse) => void;
+    product:CreateProductResponse
 }
 
 export const ClientProduct: FC<ClientProductProps> = (props) => {
-    const { updateOrder, _id: productId, name, price, description,
-        companyId, status, products, comments, imageUrl, categories, company, id, date
+    const { updateOrder, product, setCurrentProduct
+       ,  status, products, comments,  id, date, companyId
     } = props;
+    const { _id: productId, name, price, imageUrl,  } = product;
     const [isOpen, setIsOpen] = useState(false);
 
     const addProductToOrder: MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -57,55 +60,10 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
         <li className="flex flex-row justify-between border border-gray-300 rounded-lg  mb-4  min-h-1/4"
             onClick={(e) => {
                 e.preventDefault();
-                setIsOpen(true)
+                props.setCurrentProduct(product)
             }}
         >
-            {isOpen && (<div>
 
-                <div
-                    onClick={(e) => {
-                        console.log('cerrar modal');
-                        console.log('isOpen', isOpen);
-                        e.stopPropagation();
-                        setIsOpen(false)
-                    }}
-                    className="fixed top-0 left-0 w-full h-screen backdrop-blur-sm  flex items-end justify-center z-30">
-                    <button className="absolute top-4 left-4 border border-gray-700 rounded-lg py-1 px-2 bg-white" onClick={(e) => {
-                        e.preventDefault()
-                    }}>
-                        <FontAwesomeIcon icon={faArrowLeft} color="#364153" size="1x" />
-                    </button>
-                    <div className={`bg-white rounded-t-lg shadow-lg border border-gray-300 border-b-0 max-w-11/12 w-full min-h-10/12 
-                    
-                     `}>
-                        <img src={imageUrl} alt="producto banner" className="max-h-44 w-full object-cover rounded-t-lg" height="176px" />
-                        <div className="p-4">
-
-                            <h2 className="text-xl font-semibold mb-4">{name}</h2>
-                            <p className="text-gray-700 mb-2"><strong>Descripción:</strong> {description}</p>
-                            <p className="text-gray-700 mb-2"><strong>Precio:</strong> $ {price}</p>
-                            <p className="text-gray-700 mb-2"><strong>Categorías:</strong> {categories.join(", ")}</p>
-                            <span className="block text-gray-500 text-sm mb-4 min-h-lh">
-                                {(() => {
-                                    const quantity = products.find(p => p.id === productId)?.quantity || 0;
-                                    return quantity && quantity > 0 ? (
-                                        ` ${quantity} unidades pedidas`
-                                    ) : '';
-                                })()}
-                            </span>
-                            <div className="flex flex-row gap-2 mb-14 mt-6">
-                                <Button className="w-full" onClick={addProductToOrder}>
-                                    Pedir 1</Button>
-                                <Button className="w-full"
-                                    variant="secondary" onClick={removeProductFromOrder}>Quitar 1</Button>
-                            </div>
-                            <div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>)}
             <div className="flex flex-row items-start justify-start w-full max-w-3/4 gap-0">
                 <img src={imageUrl} alt={`Producto ${name}`} className="rounded-l-lg max-w-28 h-full object-cover min-h-32" />
                 <div className="overflow-hidden max-w-full pl-4">

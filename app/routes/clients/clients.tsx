@@ -14,6 +14,8 @@ import { AdminListener } from "./components/adminListener";
 import type { Route } from "./+types/clients";
 import { useFallbackImage } from "~/components/common/hooks/useFallbackImage";
 import { LoadingSpinner } from "~/components/common/LoadingSpinner";
+import type { CreateProductResponse } from "~/services/Products";
+import { ProductDetail } from "./components/productDetail";
 
 export function meta({ }: Route.MetaArgs) {
     return [
@@ -31,6 +33,7 @@ export default function Clients() {
     const { order, updateOrder, orderId, setOrderId, companyId, setOrder, ongoingOrders } = useClientOrderSocket();
     const { activeCategory, setActiveCategory, company, products, categories, filteredProducts } = useClientFetch()
     const [isReviewing, setIsReviewing] = useState(false);
+    const [currentProduct, setCurrentProduct] = useState<CreateProductResponse | null>(null);
 
     useIdle(companyId, orderId, order);
     const verifyTableCode = async (e: FormEvent) => {
@@ -121,7 +124,7 @@ export default function Clients() {
                     {!isLoaded && (
                         <div className={`ml-6 w-24 h-24 -translate-y-8 relative aspect-square rounded object-cover 
                             
-                            `}> 
+                            `}>
                             <LoadingSpinner isLoading={true}></LoadingSpinner>
                         </div>
                     )}
@@ -174,12 +177,22 @@ export default function Clients() {
                                         </button>
                                     ))}
                                 </div>
+                                <ProductDetail
+                                    products={order.products}
+                                    isOpen={!!currentProduct}
+                                    order={order}
+                                    updateOrder={updateOrder}
+                                    product={currentProduct}
+                                    setCurrentProduct={setCurrentProduct}
+
+                                />
                                 <span className="text-md  font-bold block mb-4">Nuestra carta: </span>
                                 {filteredProducts.map(product => (
                                     <ClientProduct
                                         key={product._id}
                                         {...order}
-                                        {...product}
+                                        product={product}
+                                        setCurrentProduct={setCurrentProduct}
                                         updateOrder={updateOrder}
                                     />
                                 ))}
