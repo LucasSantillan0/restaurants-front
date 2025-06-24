@@ -1,15 +1,19 @@
 import { useOutletContext } from "react-router";
-import type { OrdersSocket } from "../common/socket/useOrdersSocket";
+import type { useOrdersSocket } from "../common/socket/useOrdersSocket";
 import { Order } from "./components/Order";
 import { getTables, type CreateTableResponse } from "~/services/Tables";
 import { useEffect, useState } from "react";
 import { FilterButton } from "./components/filterButton";
 import { useFilter, type OrderFilter } from "./components/useFilter";
-import { useTables } from "./components/useTables";
-import { useProducts } from "./components/useProducts";
+import { useProducts } from "../common/hooks/useProducts";
+import type { useTables } from "../common/hooks/useTables";
 
 function useFatherSocket() {
-    return useOutletContext() as OrdersSocket
+    return useOutletContext() as {
+        products: ReturnType<typeof useProducts>
+        , ordersSocket: ReturnType<typeof useOrdersSocket>,
+        tables: ReturnType<typeof useTables>
+    }
 }
 
 export default function Dashboard() {
@@ -23,12 +27,13 @@ export default function Dashboard() {
         restaurantOrders,
         restaurantDeleteOrder,
         serveOrder
-    } = useFatherSocket()
+    } = useFatherSocket().ordersSocket
+
+    const { products, isLoadingProducts } = useFatherSocket().products
 
     const { filter, filteredOrders, setFilter } = useFilter(orders, restaurantOrders)
 
-    const { tables } = useTables()
-    const { products, isLoadingProducts } = useProducts()
+    const { tables } = useFatherSocket().tables
 
     const handleFilterClick = (isActive: boolean, newFilter: OrderFilter) => {
         isActive ? setFilter('none') :

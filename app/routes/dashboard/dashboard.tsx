@@ -8,6 +8,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faHamburger } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import { useCompanyPing } from "~/components/common/hooks/useCompanyPing";
+import { useProducts } from "~/components/common/hooks/useProducts";
+import { useTables } from "~/components/common/hooks/useTables";
 
 
 export function meta({ }: Route.MetaArgs) {
@@ -29,6 +31,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         setIsMenuVisible(!isMenuVisible);
     }
     useSocket(ordersSocket.orders, ordersSocket.setOrders);
+
+    const products = useProducts()
+    const tables = useTables()
+
     return <main className="h-screen flex flex-col">
 
         <nav className="flex flex-row
@@ -62,7 +68,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </div>
         </nav>
         <section className="">
-            <Outlet context={{ ...ordersSocket }} />
+            <Outlet context={{ ordersSocket, products, tables }} />
 
         </section>
     </main>

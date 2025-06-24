@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { type CreateProductResponse, getProductsByCompany } from "~/services/Products";
 
 export const useProducts = () => {
-    const [isLoadingProducts, setIsLoadingProducts] = useState(true);
     const [products, setProducts] = useState<CreateProductResponse[]>([]);
+    const [isLoadingProducts, setIsLoadingProducts] = useState(true);
     useEffect(() => {
         fetchProducts();
     }, [])
@@ -28,9 +28,12 @@ export const useProducts = () => {
 
         }
     }
+
     return {
-        isLoadingProducts,
         products,
+        isLoadingProducts,
         fetchProducts
     }
+
+
 }

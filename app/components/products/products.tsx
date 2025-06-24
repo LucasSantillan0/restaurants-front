@@ -6,10 +6,19 @@ import { GrayScreen } from "../common/grayScreen";
 import { ProductItem } from "./productItem";
 import { Input } from "../common/Input";
 import { Label } from "../common/Label";
+import { useOutletContext } from "react-router";
+import type { useProducts } from "../common/hooks/useProducts";
+
+
+function useFatherSocket() {
+    return useOutletContext() as {
+        products: ReturnType<typeof useProducts>
+    }
+}
+
 
 export default function Products() {
-    const [products, setProducts] = useState<CreateProductResponse[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const {products, fetchProducts, isLoadingProducts} = useFatherSocket().products
     const [isModifying, setIsModifying] = useState(false);
     const [isCreating, setIsCreating] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
@@ -26,30 +35,7 @@ export default function Products() {
         imageUrl: ""
     };
     const [newProduct, setNewProduct] = useState<CreateProductResponse>(initialProduct);
-    useEffect(() => {
-        fetchProducts();
-    }, [])
-    const fetchProducts = async () => {
-        try {
-            const companyId = localStorage.getItem("companyId");
-            if (!companyId) {
-                throw new Error("Company ID not found in local storage");
-            }
-            setIsLoading(true);
-            const response = await getProductsByCompany(companyId);
-            if (!response) {
-                throw new Error("No products found for the company");
-            }
-            console.log("Products fetched successfully:", response);
-            setIsLoading(false);
-            setProducts(response);
-        }
-        catch (error) {
-            console.error("Error fetching products:", error);
-            setIsLoading(false);
 
-        }
-    }
 
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -129,7 +115,7 @@ export default function Products() {
 
     return (
         <div className="relative min-h-screen flex flex-col items-center justify-start pt-6 ">
-            <LoadingSpinner isLoading={isLoading} />
+            <LoadingSpinner isLoading={isLoadingProducts} />
             <div className=" w-full px-16 flex flex-col gap-4 max-md:px-2">
 
                 {products.length > 0 &&
@@ -137,7 +123,7 @@ export default function Products() {
                         <ProductItem afterEdit={() => {fetchProducts()}} handleEdit={handleEditProduct} key={product._id} {...product} />
                     ))}
             </div>
-            {!products.length && !isLoading && (
+            {!products.length && !isLoadingProducts && (
                 <div className="text-center">
                     <p className="text-gray-500">No hay productos aún.</p>
                 </div>
@@ -165,7 +151,7 @@ export default function Products() {
                     </Label>
                     <Button type="submit" className="mt-4" disabled={isSaving } >
                         {
-                            isLoading ? "Guardando" : isEditing ? "Actualizar" :
+                            isLoadingProducts ? "Guardando" : isEditing ? "Actualizar" :
                                 "Guardar"}
                     </Button>
                 </form>
