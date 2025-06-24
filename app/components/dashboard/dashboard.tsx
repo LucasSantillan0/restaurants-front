@@ -7,6 +7,8 @@ import { FilterButton } from "./components/filterButton";
 import { useFilter, type OrderFilter } from "./components/useFilter";
 import { useProducts } from "../common/hooks/useProducts";
 import type { useTables } from "../common/hooks/useTables";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMugSaucer } from "@fortawesome/free-solid-svg-icons";
 
 function useFatherSocket() {
     return useOutletContext() as {
@@ -68,7 +70,11 @@ export default function Dashboard() {
                             restaurantDeleteOrder={restaurantDeleteOrder}
                             serveOrder={serveOrder}
                             {...order} />
-                    )) : <span className="text-lg mt-12 text-gray-600">No hay ordenes</span>}
+                    )) :
+                    <div className="w-full flex flex-col items-center justify-center">
+                        <FontAwesomeIcon icon={faMugSaucer} size="4x" color="#4a5565 "className="mt-10"/>
+                        <span className="text-lg mt-2 text-gray-600 block mx-auto text-center">Aún no hay ordenes</span>
+                    </div>}
             </section>
         </div>
     );
