@@ -174,7 +174,7 @@ export default function Profile() {
                         <Input name="categories" id="categories" defaultValue={company?.categories.join(", ")} type="text" />
                     </Label>
                     <Label required htmlFor="password" className="mt-4">
-                        Contraseña:
+                        Contraseña (para confirmar los cambios):
                         <Input type="password" name="password" className="password"></Input>
                     </Label>
                     <div className="mt-4">
