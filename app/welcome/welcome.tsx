@@ -10,7 +10,7 @@ export function Welcome({ message }: { message: string }) {
             <img
               src={logoLight}
               alt="React Router"
-              className="block w-full dark:hidden"
+              className="block w-full "
             />
             <img
               src={logoDark}

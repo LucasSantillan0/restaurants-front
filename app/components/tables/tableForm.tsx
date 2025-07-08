@@ -53,7 +53,7 @@ export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, clean
 
     return <form onSubmit={onSubmit} className=" mt-4 mx-auto rounded-xl
      w-xl px-6 py-4 border border-gray-200 max-md:w-full">
-        <span className=" block mb-2 text-xl font-bold text-gray-900 dark:text-white">
+        <span className=" block mb-2 text-xl font-bold text-gray-900 ">
             {
                 data._id?.length ?
                     `Modificar mesa: ${data.name}` :
@@ -61,15 +61,15 @@ export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, clean
             }
 
         </span>
-        <Label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+        <Label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-900 ">
             Nombre de la mesa:
             <Input value={data.name} onChange={onChange} name="name" id="name"></Input>
         </Label>
-        <Label htmlFor="description" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+        <Label htmlFor="description" className="block mb-2 text-sm font-medium text-gray-900 ">
             Descripción de la mesa:
             <Input value={data.description} onChange={onChange} name="description" id="description"></Input>
         </Label>
-        <Label htmlFor="code" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+        <Label htmlFor="code" className="block mb-2 text-sm font-medium text-gray-900 ">
             Código de la mesa:
             <Input value={data.code} onChange={onChange} type="number"  name="code" id="code"></Input>
         </Label>

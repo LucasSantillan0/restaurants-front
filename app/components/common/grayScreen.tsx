@@ -6,17 +6,18 @@ export interface GrayScreenProps extends PropsWithChildren, HTMLProps<HTMLDivEle
     onClose?: () => void;
 }
 
-export const GrayScreen = ({ children,isVisible, onClose, ...props }: GrayScreenProps) => {
+export const GrayScreen = ({ children, isVisible, onClose, ...props }: GrayScreenProps) => {
     if (!isVisible) {
         return null;
     }
     return (
         <div
             {...props}
-            className={` h-full w-full absolute left-0 top-0  backdrop-blur-xs ${props.className || ""}`}
+            className={` h-full w-full fixed left-0 top-0  backdrop-blur-xs ${props.className || ""}`}
         >
-            <Button variant="secondary" className="absolute right-6 top-6 z-30 opacity-100"onClick={onClose}>Cerrar</Button>
-            {children}
+
+                <Button variant="secondary" className="absolute right-6 top-6 z-30 opacity-100" onClick={onClose}>Cerrar</Button>
+                {children}
         </div>
     );
 };

@@ -72,7 +72,7 @@ export default function Dashboard() {
                             {...order} />
                     )) :
                     <div className="w-full flex flex-col items-center justify-center">
-                        <FontAwesomeIcon icon={faMugSaucer} size="4x" color="#4a5565 "className="mt-10"/>
+                        <FontAwesomeIcon icon={faMugSaucer} size="4x" color="#4a5565 "className="mt-10" width={80}/>
                         <span className="text-lg mt-2 text-gray-600 block mx-auto text-center">Aún no hay ordenes</span>
                     </div>}
             </section>

@@ -1,12 +1,12 @@
 import { Welcome } from "~/welcome/welcome";
 import type { Route } from "./+types/dashboard";
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useLocation } from "react-router";
 import foodx from "~/assets/foodx.png";
 import { useOrdersSocket } from "~/components/common/socket/useOrdersSocket";
 import { useSocket } from "~/components/common/socket/useSocket";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faHamburger } from "@fortawesome/free-solid-svg-icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCompanyPing } from "~/components/common/hooks/useCompanyPing";
 import { useProducts } from "~/components/common/hooks/useProducts";
 import { useTables } from "~/components/common/hooks/useTables";
@@ -35,6 +35,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
     const products = useProducts()
     const tables = useTables()
+    const location = useLocation()
+
+    useEffect(() => {
+        setIsMenuVisible(false);
+    },[location.pathname])
+
 
     return <main className="h-screen flex flex-col">
 
@@ -47,7 +53,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <div className="flex items-center justify-between w-full gap-2">
                 <img src={foodx} alt="foodx logo" width={64} />
                 <div className="h-fit w-fit hidden max-md:block">
-                    <FontAwesomeIcon onClick={() => toggleMenu()} icon={faBars} size={"2x"}></FontAwesomeIcon>
+                    <FontAwesomeIcon onClick={() => toggleMenu()} icon={faBars} size={"2x"}
+                        color="white" className="cursor-pointer transition-transform duration-300 ease-in-out hover:scale-110 active:scale-95"
+                        ></FontAwesomeIcon>
                 </div>
             </div>
             <div
