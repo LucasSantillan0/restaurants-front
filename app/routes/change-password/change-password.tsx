@@ -41,9 +41,9 @@ export default function ChangePassword() {
 
     }
 
-    return <main>
+    return <main className="px-8">
         <img src={foodx} alt="foodx logo" width={240} className="mx-auto mt-8" />
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-96 mx-auto mt-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-96 mx-auto mt-8 max-md:w-full">
             <Label htmlFor="newPassword" >Nueva contraseña
                 <Input type="password" name="newPassword" id="newPassword" required >
 

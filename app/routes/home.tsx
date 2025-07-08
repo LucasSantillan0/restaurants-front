@@ -17,7 +17,7 @@ export function loader({ context }: Route.LoaderArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  return <div className="flex flex-col items-center justify-start h-screen mt-6">
+  return <div className="flex flex-col items-center justify-start h-screen mt-6 px-4 text-center">
     <img src={foodx} alt="Logo de foodx"width={240} />
     <span className="text-2xl my-6 font-bold text-gray-800">Gestión de pedidos para restaurantes</span>
     <span className="text-gray-500">Deja que tus clientes ordenen sus comidas, minimiza intermediarios</span>
