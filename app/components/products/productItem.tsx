@@ -119,7 +119,7 @@ export const ProductItem: FC<ProductItemProps> = ({
                         imageUrl
                     })}> Editar</Button>
                 </div>
-                <span className="text-sm font-semibold text-gray-600 py-4 block"> {description}</span>
+                <span className="text-sm  text-gray-600 py-4 block"> {description}</span>
                 <p className="text-gray-600 mb-4">${price}</p>
                 <p className="text-sm text-gray-500 mb-2">Categories: {categories.join(", ")}</p>
                 <div className="flex items-center gap-2">
