@@ -38,7 +38,7 @@ export default function Products() {
 
 
 
-    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement| HTMLTextAreaElement>) => {
         const { name, value } = event.target;
         setNewProduct((prev) => {
             let newValue: any = value;
@@ -141,14 +141,17 @@ export default function Products() {
                         Precio:
                         <Input onChange={handleInputChange} value={newProduct?.price} id="price" type="number" name="price" required></Input>
                     </Label>
-                    <Label htmlFor="description">
-                        Descripción:
-                        <Input onChange={handleInputChange} value={newProduct?.description} id="description" name="description" required></Input>
-                    </Label>
                     <Label htmlFor="categories">
                         Categorías (separadas por comas):
                         <Input onChange={handleInputChange} value={newProduct?.categories} id="categories" name="categories" required></Input>
                     </Label>
+                    <Label htmlFor="description">
+                        Descripción:
+                        <textarea className="outline-0 border border-gray-300 rounded-md p-2 focus:border-red-500 focus:ring-red-500 height-48 w-full "
+                        rows={5} 
+                        onChange={handleInputChange} value={newProduct?.description} id="description" name="description"  required></textarea>
+                    </Label>
+                    
                     <Button type="submit" className="mt-4" disabled={isSaving } >
                         {
                             isLoadingProducts ? "Guardando" : isEditing ? "Actualizar" :

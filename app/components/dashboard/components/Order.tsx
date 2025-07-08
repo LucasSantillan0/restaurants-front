@@ -3,7 +3,7 @@ import type { SocketOrder } from "../../common/socket/useOrdersSocket";
 import type { CreateTableResponse } from "~/services/Tables";
 import type { CreateProductResponse } from "~/services/Products";
 import { Button } from "~/components/common/Button";
-
+import table from "~/assets/table.jpg";
 export interface OrderProps extends SocketOrder {
     acceptOrder: (order: SocketOrder) => void;
     rejectOrder: (order: SocketOrder) => void;
@@ -45,9 +45,13 @@ export const Order: FC<OrderProps> = ({ acceptOrder,
 
     return (
         <div className="bg-white p-6 mt-4 rounded border border-gray-300 max-w-md w-full">
-            <span className="text-xl font-semibold">Mesa: {
-                order.tables.length > 0 ? order.tables.map(t => t.name).join(", ") : "Sin mesa"
-            }</span>
+            <div>
+                <span className="block pb-6 text-xl font-semibold"> {
+                    order.tables.length > 0 ? order.tables.find(o => o.code.toString() === order.id)?.name : "Sin mesa"
+                }</span>
+                <img src={order.tables.find(o => o.code.toString() === order.id)?.imageUrl??table} alt="" className="block rounded-4xl max-w-full mb-6 w-full object-cover object-top max-h-60 aspect-square"  />
+                
+            </div>
             <p className={`
                 ${order.status === 'pending' ? 'text-yellow-500' :
                     order.status === 'accepted' ? 'text-green-500' :

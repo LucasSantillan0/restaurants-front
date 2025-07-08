@@ -12,7 +12,7 @@ export interface TableFormProps {
 
 }
 
-export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, cleanForm}) => {
+export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, cleanForm }) => {
 
     const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -40,7 +40,7 @@ export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, clean
             return;
         }
     }
-    const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const onChange = (event: React.ChangeEvent<HTMLInputElement| HTMLTextAreaElement>) => {
         const { name, value } = event.target;
         setData({
             ...data,
@@ -65,20 +65,23 @@ export const TableForm: FC<TableFormProps> = ({ aferSubmit, data, setData, clean
             Nombre de la mesa:
             <Input value={data.name} onChange={onChange} name="name" id="name"></Input>
         </Label>
+          <Label htmlFor="code" className="block mb-2 text-sm font-medium text-gray-900 ">
+            Código de la mesa:
+            <Input value={data.code} onChange={onChange} type="number" name="code" id="code"></Input>
+        </Label>
         <Label htmlFor="description" className="block mb-2 text-sm font-medium text-gray-900 ">
             Descripción de la mesa:
-            <Input value={data.description} onChange={onChange} name="description" id="description"></Input>
+            <textarea className="outline-0 border border-gray-300 rounded-md p-2 focus:border-red-500 focus:ring-red-500 height-48 w-full "
+                rows={2}
+                onChange={onChange} value={data?.description} id="description" name="description" required></textarea>
         </Label>
-        <Label htmlFor="code" className="block mb-2 text-sm font-medium text-gray-900 ">
-            Código de la mesa:
-            <Input value={data.code} onChange={onChange} type="number"  name="code" id="code"></Input>
-        </Label>
+      
         <div className="flex flex-row gap-2 justify-end mt-4">
 
             <Button type="submit">{
                 data._id?.length ? "Modificar mesa" : "Crear mesa"
             }</Button>
-            <Button type="button" variant="secondary" onClick={() => {cleanForm()}}>
+            <Button type="button" variant="secondary" onClick={() => { cleanForm() }}>
                 Cancelar
             </Button>
         </div>

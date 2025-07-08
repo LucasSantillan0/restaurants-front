@@ -1,7 +1,7 @@
-import type { FC, HTMLAttributes, HTMLProps, PropsWithChildren } from "react";
+import type { FC, HTMLAttributes, HTMLProps, InputHTMLAttributes, PropsWithChildren } from "react";
 
 interface InputProps extends PropsWithChildren,
-    HTMLProps<HTMLInputElement> { }
+    InputHTMLAttributes<HTMLInputElement> { }
 
 export const Input: FC<InputProps> = ({ children, ...props }) => {
     return (
