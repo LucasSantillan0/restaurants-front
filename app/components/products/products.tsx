@@ -123,14 +123,15 @@ export default function Products() {
                         <ProductItem afterEdit={() => {fetchProducts()}} handleEdit={handleEditProduct} key={product._id} {...product} />
                     ))}
             </div>
+             <Button onClick={() => setIsModifying(!isModifying)} className="mt-4 mb-6">
+                Agregar comida
+            </Button>
             {!products.length && !isLoadingProducts && (
                 <div className="text-center">
                     <p className="text-gray-500">No hay productos aún.</p>
                 </div>
             )}
-            <Button onClick={() => setIsModifying(!isModifying)} className="mt-4 mb-6">
-                Agregar comida
-            </Button>
+           
             <GrayScreen isVisible={isModifying} onClose={() => setIsModifying(false)}>
                 <form onSubmit={submitProduct} className="flex flex-col gap-4 w-96 mx-auto h-fit bg-white px-3 py-3.5 mt-24 shadow rounded-md max-sm:w-11/12">
                     <Label htmlFor="name">

@@ -25,7 +25,7 @@ export const TableItem: FC<CreateTableResponse
 
         return (
             <div className="h-full rounded-xl w-xl px-6 py-4  border border-gray-200 flex 
-        flex-row items-start gap-4 bg-white m-auto justify-between max-md:w-full">
+        flex-row items-start gap-4 bg-white m-auto justify-between max-md:w-full max-md:flex-col">
                 <div className="flex flex-row items-start gap-4">
                     <label htmlFor={`id-image-${_id}`} className="cursor-pointer">
 
@@ -72,7 +72,7 @@ export const TableItem: FC<CreateTableResponse
                     </div>
                 </div>
 
-                <div className="flex flex-col items-end justify-between gap-4">
+                <div className="flex flex-col items-end justify-between gap-4  max-md:w-full max-md:flex-row-reverse">
                     <Button variant="primary"
                         className="w-full"
                         onClick={() => {
