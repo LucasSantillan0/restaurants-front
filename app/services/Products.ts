@@ -31,6 +31,7 @@ export interface CreateProductResponse {
     price: number;
     categories: string[];
     hasStock: boolean;
+    recipe: string
     imageUrl?: string;
 }
 
@@ -51,7 +52,7 @@ export const createNewProduct = async (token: string, data: CreateProductProps) 
     return response.json() as Promise<CreateProductResponse>;
 }
 
-export const updateProduct = async (token: string, productId: string, data: CreateProductProps  & { hasStock: boolean }) => {
+export const updateProduct = async (token: string, productId: string, data: CreateProductProps & { hasStock: boolean }) => {
     const response = await fetch(`${environment.apiUrl}/products/${productId}`, {
         method: "PUT",
         headers: {
@@ -82,6 +83,23 @@ export const updateProductImage = async (token: string, productId: string, image
 
     if (!response.ok) {
         throw new Error("Failed to upload product image");
+    }
+
+    return response.json() as Promise<CreateProductResponse>;
+}
+
+export const deleteProduct = async (token: string, productId: string,) => {
+    const response = await fetch(`${environment.apiUrl}/products/${productId}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            'x-token': token,
+        },
+
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to update product");
     }
 
     return response.json() as Promise<CreateProductResponse>;
