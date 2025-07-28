@@ -10,7 +10,7 @@ export interface SaleItem {
 export interface SaleResponse {
     _id: string;
     company: string;
-    products: string[];
+    products: {id:string, quantity:number}[];
     total: number;
     createdAt: string;
     updatedAt: string;

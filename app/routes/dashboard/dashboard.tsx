@@ -77,7 +77,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
                     <NavLink to="/dashboard" className=' transition-colors hover:text-gray-500 active:text-gray-500'>Pedidos</NavLink>
                     <NavLink to="/dashboard/products" className='transition-colors hover:text-gray-500 active:text-gray-500'>Productos</NavLink>
-                    <NavLink to="/dashboard/management" className='transition-colors hover:text-gray-500 active:text-gray-500'>Registros</NavLink>
+                    <NavLink to="/dashboard/management" className='transition-colors hover:text-gray-500 active:text-gray-500'>Ventas</NavLink>
                     <NavLink to="/dashboard/tables" className='transition-colors hover:text-gray-500 active:text-gray-500 '>Mesas</NavLink>
                     <NavLink to="/dashboard/profile" className='transition-colors hover:text-gray-500 active:text-gray-500  border-r-0' style={{ borderRight: "none !important" }}>
                         <FontAwesomeIcon icon={faGear} width={20} height={20} className="hover:animate-spin"></FontAwesomeIcon>

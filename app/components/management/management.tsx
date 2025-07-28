@@ -6,17 +6,30 @@ import { Label } from "../common/Label";
 import { formatCurrency } from "~/common/utils/currencyFormat";
 import { Button } from "../common/Button";
 
-const SALE_METHOD: Record<SaleResponse['method'], string> = {
-    cash: "Efectivo"
+const convertToDateTimeLocalString = (date:Date) => {
+  const year = date.getFullYear();
+  const month = (date.getMonth() + 1).toString().padStart(2, "0");
+  const day = date.getDate().toString().padStart(2, "0");
+  const hours = date.getHours().toString().padStart(2, "0");
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
 export default function Management() {
     const [isLoadingSales, setIsLoadingSales] = useState(false);
     const [sales, setSales] = useState<SaleResponse[]>([]);
     const { products } = useFatherContext().products;
-    const [startDate, setStartDate] = useState<string>(new Date(Date.now() - 86400000).toISOString().split("T")[0]);
-    const [endDate, setEndDate] = useState<string>(new Date().toISOString().split("T")[0]);
+    const [startDate, setStartDate] = useState<string>(convertToDateTimeLocalString(new Date(Date.now() - 86400000)));
+    const [endDate, setEndDate] = useState<string>(convertToDateTimeLocalString(new Date()));
 
+    useEffect(() => {
+        const initialStartDate = new Date(Date.now() - 86400000);
+        const initialEndDate = new Date();
+        setStartDate(convertToDateTimeLocalString(initialStartDate));
+        setEndDate(convertToDateTimeLocalString(initialEndDate));
+        
+    }, []);
     const fetchProducts = async () => {
         try {
             const companyId = localStorage.getItem("companyId");
@@ -75,8 +88,8 @@ export default function Management() {
         fetchProducts();
     }, [startDate, endDate]);
     return (
-        <div className="flex flex-col items-center justify-center h-full">
-            <div className="flex flex-row items-center justify-center w-full max-w-4xl gap-12 mt-8">
+        <div className="flex flex-col items-center justify-center h-full px-4">
+            <div className="flex flex-row items-center justify-center w-full max-w-4xl gap-12 mt-4 max-md:flex-col max-md:gap-2 ">
                 <Label>
                     <span className="text-gray-700">Fecha de inicio:</span>
                     <Input type="datetime-local" value={startDate} onChange={async e => {
@@ -116,12 +129,12 @@ export default function Management() {
 
                                         {sale.products.map((item, index) => (
                                             <li key={index}>
-                                                {products.find(product => product._id === item)?.name || "Producto no encontrado"}
+                                                 {products.find(p => p._id === item.id)?.name || 'Producto no encontrado'} x {item.quantity}
                                             </li>
                                         ))}
                                     </ul>
                                 </td>
-                                <td className="border border-gray-300 p-2"> {SALE_METHOD[sale.method]}</td>
+                                <td className="border border-gray-300 p-2"> {sale.method}</td>
                                 <td className="border border-gray-300 p-2">${formatCurrency(sale.total)}</td>
 
                             </tr>
@@ -137,7 +150,7 @@ export default function Management() {
                     Total recaudado: ${formatCurrency(sales.reduce((acc, sale) => acc + sale.total, 0))}
                 </div>
                 <div>
-                    <Button onClick={() => getPdf()}>Enviar reportes a mi correo</Button>
+                    <Button onClick={() => getPdf()}>Guardar en PDF </Button>
                 </div>
             </div>
         </div>
