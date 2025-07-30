@@ -86,6 +86,7 @@ export const ProductItem: FC<ProductItemProps> = ({
         }
         afterEdit();
     }
+    const [hasLoadedImage, setHasLoadedImage] = useState(false);
 
     return (
         <div className="w-full max-w-xl border border-gray-200  rounded-lg ">
@@ -93,17 +94,18 @@ export const ProductItem: FC<ProductItemProps> = ({
             <div className="flex flex-row items-start 
         max-w-xl
         gap-4 w-full 
-        justify-start py-6 px-4 bg-white duration-300
+        justify-start py-6 px-4 duration-300
         mx-auto">
-                <label htmlFor={`image ${_id}`} className="object-cover w-fit h-fit  ">
-
-                    <img
+                <label htmlFor={`image ${_id}`} className="object-cover w-38 h-32  ">
+                    {!hasLoadedImage && <LoadingSpinner isLoading={true}  />}
+                    {<img
                         src={imageUrl || imagePlaceholder}
                         alt="Product"
-                        className="w-38 h-32 mb-4 object-cover rounded-md 
+                        className={`w-38 h-30 mb-4 object-cover rounded-md 
                 transition-transform duration-100 
-                 hover:-translate-y-1 hover:cursor-pointer shadow"
-                    />
+                 hover:-translate-y-1 hover:cursor-pointer shadow ${hasLoadedImage ? "block" : "hidden"}`}
+                        onLoad={() => setHasLoadedImage(true)}
+                    />}
                 </label>
                 <input type="file" id={`image ${_id}`} className="hidden" onChange={submitImage} />
                 <div className="w-full">

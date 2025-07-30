@@ -68,6 +68,8 @@ export interface Company {
     password: string;
     logo: string;	
     totalGains?: number;
+    tokens:number;
+    lastInsight?: string;
 }
 export const getCompany = async (token: string, companyId: string) => {
     const response = await fetch(`${environment.apiUrl}/companies/profile/${companyId}`, {

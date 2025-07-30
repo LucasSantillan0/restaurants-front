@@ -1,7 +1,5 @@
-import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState, type Dispatch, type FC, type SetStateAction } from "react";
-import type { CreateStockProps, CreateStockResponse } from "~/services/Stock";
+import type { CreateStockResponse } from "~/services/Stock";
 import { Button } from "../common/Button";
 import { useFatherContext } from "../common/hooks/useFatherContext";
 
@@ -38,7 +36,7 @@ export const IngredientItem: FC<IngredientItemProps> = ({ productColor,
                 <h3 className="text-lg font-bold">{productName}</h3>
             </div>
             <p className="text-gray-600">Precio: ${packagePrice}</p>
-            <p className={`${productQuantity<1?'text-red-900':'text-gray-600'}`}>Cantidad: {productQuantity} {productMeasure}</p>
+            <p className={`${productQuantity > 1 && 'text-green-900'} ${productQuantity < 1 && 'text-red-900'} text-gray-600`}>Cantidad: {productQuantity} {productMeasure}</p>
             <button className="text-blue-500 underline pt-1 text-left" onClick={() => aggregateStock(
                 {
                     productColor,
