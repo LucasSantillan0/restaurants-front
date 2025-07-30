@@ -28,7 +28,8 @@ export default function Dashboard() {
         setOrders: setOrders,
         restaurantOrders,
         restaurantDeleteOrder,
-        serveOrder
+        serveOrder,
+        setOrderAsPaid
     } = useFatherSocket().ordersSocket
 
     const { products, isLoadingProducts } = useFatherSocket().products
@@ -58,6 +59,7 @@ export default function Dashboard() {
                 {filteredOrders.length > 0 ?
                     filteredOrders.map((order) => (
                         <Order
+                            setOrderAsPaid={setOrderAsPaid}
                             companyProducts={products}
                             orders={[...orders, ...restaurantOrders]}
                             tables={tables}
@@ -72,7 +74,7 @@ export default function Dashboard() {
                             {...order} />
                     )) :
                     <div className="w-full flex flex-col items-center justify-center">
-                        <FontAwesomeIcon icon={faMugSaucer} size="4x" color="#4a5565 "className="mt-10" width={80}/>
+                        <FontAwesomeIcon icon={faMugSaucer} size="4x" color="#4a5565 " className="mt-10" width={80} />
                         <span className="text-lg mt-2 text-gray-600 block mx-auto text-center">Aún no hay ordenes</span>
                     </div>}
             </section>

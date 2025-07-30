@@ -8,7 +8,7 @@ export const Label: FC<LabelProps> = ({ children, ...props }) => {
     return (
         <label
             {...props}
-            className={`text-gray-700 flex flex-col gap-1 font-semibold ${props.className || ""}`}
+            className={`text-gray-700 flex flex-col gap-1 font-medium ${props.className || ""}`}
         >
             {children}
         </label>

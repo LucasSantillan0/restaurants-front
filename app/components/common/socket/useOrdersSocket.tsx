@@ -5,9 +5,10 @@ export interface SocketOrder {
     id: string;
     companyId: string;
     products: { id: string, quantity: number }[];
-    status: "code" | 'order' | "reviewing" | 'pending' | "accepted" | "rejected" | "completed" | 'paid';
+    status: "code" | 'order' | "reviewing" | 'pending' | "accepted" | "rejected" | "completed" | "done"|'paid';
     comments: string[];
     date: string;
+    paymentMethod?: string;
 }
 export interface OrdersSocket {
     orders: SocketOrder[];
@@ -21,7 +22,7 @@ export interface OrdersSocket {
     serveOrder: (order: SocketOrder) => void;
 }
 
-export const useOrdersSocket: () => OrdersSocket = () => {
+export const useOrdersSocket = () => {
     const [orders, setOrders] = useState<SocketOrder[]>([]);
     const [restaurantOrders, setRestaurantOrders] = useState<SocketOrder[]>([]);
     useEffect(() => {
@@ -143,7 +144,7 @@ export const useOrdersSocket: () => OrdersSocket = () => {
         socket.emit('restaurant-update-order', {
             order: {
                 ...order,
-                status: "paid"
+                status: "done"
             }, companyId: localStorage.getItem("companyId")
         });
     }
@@ -156,6 +157,16 @@ export const useOrdersSocket: () => OrdersSocket = () => {
             }
         });
     }
+    const setOrderAsPaid = (order: SocketOrder, paymentMethod:string) => {
+        console.log("Setting order as paid:", order);
+        socket.emit('restaurant-update-order', {
+            order: {
+                ...order,
+                status: "paid",
+                paymentMethod
+            }, companyId: localStorage.getItem("companyId")
+        });
+    }
     return {
         orders,
         acceptOrder,
@@ -165,6 +176,7 @@ export const useOrdersSocket: () => OrdersSocket = () => {
         setOrders: setOrders,
         restaurantOrders,
         restaurantDeleteOrder,
-        serveOrder
+        serveOrder,
+        setOrderAsPaid
     }
 }

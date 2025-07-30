@@ -252,6 +252,7 @@ export default function Clients() {
                                     <Button
                                         className="w-full"
                                         onClick={() => {
+                                            console.log("Order to review:", order);
                                             socket.emit('review-order', { orderId, companyId });
 
                                         }}>Continuar</Button>
