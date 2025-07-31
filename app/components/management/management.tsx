@@ -8,7 +8,7 @@ import { Button } from "../common/Button";
 import { LoadingSpinner } from "../common/LoadingSpinner";
 import { i, span } from "motion/react-client";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar, faStarAndCrescent, faStarHalfStroke } from "@fortawesome/free-solid-svg-icons";
+import { faStar, faStarAndCrescent, faStarHalfStroke, faSync } from "@fortawesome/free-solid-svg-icons";
 import { getCompany, type Company } from "~/services/Company";
 import { motion } from "motion/react";
 
@@ -182,25 +182,36 @@ export default function Management() {
         fetchSales();
     }, [startDate, endDate]);
     return (
-        <div className="flex flex-col items-center justify-start mt-24 h-full px-4 max-md:mt-4 box-border w-full pb-12">
-            <div className="flex flex-row items-center justify-center w-full max-w-4xl gap-12 mt-4 max-md:flex-col max-md:gap-2 ">
-                <Label>
-                    <span className="text-gray-700">Fecha de inicio:</span>
-                    <Input type="datetime-local" value={startDate} onChange={async e => {
-                        setStartDate(e.target.value);
-                    }}></Input>
+        <div className="flex flex-col items-center justify-start mt-24 h-full px-4 max-md:mt-4 box-border w-full pb-12 ">
+            <div className="flex flex-row items-center gap-6 min-md:items-end">
 
-                </Label>
-                <Label>
-                    <span className="text-gray-700">Fecha de fin:</span>
-                    <Input type="datetime-local" value={endDate} onChange={async e => {
-                        setEndDate(e.target.value);
-                    }}></Input>
+                <div className="flex flex-row items-end justify-center w-full max-w-4xl gap-12  max-md:flex-col max-md:gap-2 max-md:items-center"> 
 
-                </Label>
+                    <Label>
+                        <span className="text-gray-700">Fecha de inicio:</span>
+                        <Input type="datetime-local" value={startDate} onChange={async e => {
+                            setStartDate(e.target.value);
+                        }}></Input>
+
+                    </Label>
+                    <Label>
+                        <span className="text-gray-700">Fecha de fin:</span>
+                        <Input type="datetime-local" value={endDate} onChange={async e => {
+                            setEndDate(e.target.value);
+                        }}></Input>
+
+                    </Label>
+                </div>
+                <Button onClick={() => {
+                    fetchSales();
+                }}>
+                    <FontAwesomeIcon className={`${isLoadingSales && 'animate-spin'}`} width={16} icon={faSync}/>
+                </Button>
+
             </div>
+
             {isLoadingSales ? (
-                <LoadingSpinner isLoading={true} />) :
+                <LoadingSpinner isLoading={true} className="mt-4"/>) :
                 (<>
                     {sales.length === 0 && <span className="text-gray-500 mt-4">
                         No hay ventas registradas en este periodo.
