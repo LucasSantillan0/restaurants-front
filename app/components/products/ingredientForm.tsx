@@ -115,7 +115,7 @@ export const IngredientForm = ({
                         value={ingredientState.packageQuantity}
                         onChange={(e) => {
                             setIngredientState(state => ({ ...state, packageQuantity: parseFloat(e.target.value) }))
-                        }} type="number" className="w-full p-2 border border-gray-300 rounded" required />
+                        }} type="number" step="0.01" className="w-full p-2 border border-gray-300 rounded" required />
                 </div>
                 <div className="mb-4">
                     <label className="block text-gray-700 mb-2">Precio por paquete</label>

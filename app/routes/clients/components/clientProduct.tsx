@@ -5,18 +5,18 @@ import { useState, type FC, type MouseEvent, type MouseEventHandler } from "reac
 import { Button } from "~/components/common/Button";
 import type { SocketOrder } from "~/components/common/socket/useOrdersSocket";
 import type { CreateProductResponse } from "~/services/Products";
-
+import { motion } from "framer-motion";
 export interface ClientProductProps extends SocketOrder {
     updateOrder: (order: SocketOrder) => void;
     setCurrentProduct: (product: CreateProductResponse) => void;
-    product:CreateProductResponse
+    product: CreateProductResponse
 }
 
 export const ClientProduct: FC<ClientProductProps> = (props) => {
     const { updateOrder, product, setCurrentProduct
-       ,  status, products, comments,  id, date, companyId
+        , status, products, comments, id, date, companyId
     } = props;
-    const { _id: productId, name, price, imageUrl,  } = product;
+    const { _id: productId, name, price, imageUrl, } = product;
     const [isOpen, setIsOpen] = useState(false);
 
     const addProductToOrder: MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -57,11 +57,13 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
         }
     }
     return (
-        <li className="flex flex-row justify-between border border-gray-300 rounded-lg  mb-4  min-h-1/4"
+        <motion.li className="flex flex-row justify-between border border-gray-300 rounded-lg  mb-4  min-h-1/4"
             onClick={(e) => {
                 e.preventDefault();
                 props.setCurrentProduct(product)
             }}
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
         >
 
             <div className="flex flex-row items-start justify-start w-full max-w-3/4 gap-0">
@@ -101,6 +103,6 @@ export const ClientProduct: FC<ClientProductProps> = (props) => {
                     <FontAwesomeIcon icon={faMinus} size="1x" />
                 </Button>}
             </div>
-        </li>
+        </motion.li>
     );
 }

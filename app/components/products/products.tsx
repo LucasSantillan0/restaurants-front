@@ -152,7 +152,12 @@ export default function Products() {
                                     <ProductItem afterEdit={() => { fetchProducts() }} handleEdit={handleEditProduct} key={product._id} {...product} />
                                 ))}
                         </div>
-                        <Button onClick={() => setIsModifying(!isModifying)} className="mt-4 mb-6">
+                        <Button onClick={() => {
+                            setIsEditing(false);
+                            setIsModifying(!isModifying)
+                            setNewProduct(initialProduct)
+                        } 
+                        } className="mt-4 mb-6">
                             Agregar comida
                         </Button>
 
@@ -184,7 +189,7 @@ export default function Products() {
                                 </Label>
                                 <Label>
                                     Receta:
-                                    <select className="border border-gray-300 rounded-md p-2" name="recipe" id="recipe"  value={newProduct.recipe} onChange={handleInputChange}>
+                                    <select className="border border-gray-300 rounded-md p-2" name="recipe" id="recipe" value={newProduct.recipe} onChange={handleInputChange}>
                                         <option > Seleccione una receta</option>
                                         {
                                             recipes.map((recipe) => (

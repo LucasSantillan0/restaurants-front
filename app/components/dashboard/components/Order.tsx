@@ -143,6 +143,10 @@ export const Order: FC<OrderProps> = ({
                 {
                     order.status === 'done' &&
                     <Button className="w-full" onClick={() => {
+                        if (!paymentMethod) {
+                            alert("Por favor, selecciona un método de pago.");
+                            return;
+                        }
                         setOrderAsPaid(order, paymentMethod);
                         
                     }}>Pagado</Button>

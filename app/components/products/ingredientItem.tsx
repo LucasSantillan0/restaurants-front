@@ -37,7 +37,7 @@ export const IngredientItem: FC<IngredientItemProps> = ({ productColor,
             </div>
             <p className="text-gray-600">Precio: ${packagePrice}</p>
             <p className={`${productQuantity > 1 && 'text-green-900'} ${productQuantity < 1 && 'text-red-900'} text-gray-600`}>Cantidad: {productQuantity} {productMeasure}</p>
-            <button className="text-blue-500 underline pt-1 text-left" onClick={() => aggregateStock(
+            <button className="text-blue-500 underline pt-1 text-left cursor-pointer" onClick={() => aggregateStock(
                 {
                     productColor,
                     productName, packagePrice, productMeasure, productQuantity, _id, __v, company, createdAt, updatedAt, packageQuantity

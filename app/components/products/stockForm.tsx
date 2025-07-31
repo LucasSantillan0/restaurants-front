@@ -27,7 +27,7 @@ export const StockForm: FC<StockFormsProps> = ({
 
     return <GrayScreen onClose={handleClose} isVisible={stock !== null}>
         <div className="w-full px-4 flex items-center h-screen  justify-center">
-            <form className="bg-white p-6 rounded-lg border border-gray-300   w-full flex flex-col min-md:max-w-xl" onSubmit={async e => {
+            <form className="bg-white p-6 rounded-lg border border-gray-300   w-full flex flex-col min-md:max-w-96" onSubmit={async e => {
                 e.preventDefault();
                 try {
 
