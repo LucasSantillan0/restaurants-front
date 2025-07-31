@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { type Company, getCompany } from "~/services/Company";
+import { type Company, getCompany, getCompanyForClient } from "~/services/Company";
 import { type CreateProductResponse, getProductsByCompany } from "~/services/Products";
 
 export const useClientFetch = () => {
@@ -12,7 +12,9 @@ export const useClientFetch = () => {
         email: "",
         isActive: false,
         password: "",
-        logo: ""
+        logo: "",
+        tokens:0,
+
     });
     const [filteredProducts, setFilteredProducts] = useState<CreateProductResponse[]>([]);
     const [categories, setCategories] = useState<string[]>([]);
@@ -36,7 +38,7 @@ export const useClientFetch = () => {
             throw new Error("Company ID is required");
         }
         try {
-            const response = await getCompany('', companyId);
+            const response = await getCompanyForClient('', companyId);
             setCompany(response);
             setCategories(response.categories);
         } catch (error) {

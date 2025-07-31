@@ -121,7 +121,7 @@ export const RecipeForm: FC<RecipeFormProps> = (
                                 </span>
                                 <button className="ml-2" onClick={() => {
                                     setCurrentIngredients(currentIngredients.filter(item => item.ingredient._id !== ingredient.ingredient._id));
-                                }}><FontAwesomeIcon icon={faTrash} color="#fb2c36" /> </button>
+                                }}><FontAwesomeIcon icon={faTrash} color="#fb2c36"  className="cursor-pointer"/> </button>
                             </div>
                         ))
                     }
@@ -146,9 +146,9 @@ export const RecipeForm: FC<RecipeFormProps> = (
 
                         <input onChange={e => {
                             setCurrentQuantity(
-                                Number.isNaN(parseInt(e.target.value)) ? 0 : parseInt(e.target.value)
+                                Number.isNaN(parseFloat(e.target.value)) ? 0 : parseFloat(e.target.value)
                             )
-                        }} value={currentQuantity} type="text" className="border border-gray-400 rounded-sm focus:outline-red-400 p-2 text-md  box-border h-12" name="quantity" placeholder="Cantidad" />
+                        }} value={currentQuantity} type="number" step="0.01" className="border border-gray-400 rounded-sm focus:outline-red-400 p-2 text-md  box-border h-12" name="quantity" placeholder="Cantidad" />
                         <div className="absolute right-0 top-0 h-full flex items-center w-fit px-2 justify-center border-l border-gray-400">
                             <span>
                                 {currentIngredient?.productMeasure}

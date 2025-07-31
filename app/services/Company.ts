@@ -83,6 +83,18 @@ export const getCompany = async (token: string, companyId: string) => {
     }
     return response.json() as Promise<Company>;
 }
+export const getCompanyForClient = async (token: string, companyId: string) => {
+    const response = await fetch(`${environment.apiUrl}/companies/profile/${companyId}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+        },
+    });
+    if (!response.ok) {
+        throw new Error("Failed to fetch company data");
+    }
+    return response.json() as Promise<Company>;
+}
 
 interface UpdateCompanyProps {
     name?: string;
